@@ -152,6 +152,132 @@
       width: 200px;
       margin-bottom: 1em;
     }
+
+  /* 로그인 팝업 창 */
+#login-page {
+  box-sizing: border-box;
+  width: 90%;
+  max-width: 800px;
+  margin: 40px auto;
+  background-color: #ffffff;
+  border: 4px solid #404040;
+  padding: 15px 8px;
+  animation: loginFloat 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 로그인 창 등장 애니메이션 */
+@keyframes loginFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(4px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* 상단 헤더 */
+.login-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px 12px 12px;
+}
+
+/* 우측 상단 X 버튼 */
+.login-close {
+  background-color: #DA0202;
+  color: white;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  font-size: 32px;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.login-close:hover {
+  background-color: #B00000;
+}
+
+/* 상단 구분선 */
+.login-divider {
+  height: 4px;
+  background-color: #185E77;
+}
+
+/* 로그인 창 내부 */
+.login-content {
+  padding: 55px 15px 65px;
+}
+
+.login-content > p:first-child {
+  font-size: 32px;
+  font-weight: normal;
+  margin: 0 0 15px;
+}
+
+/* ID 입력란 */
+#id-input {
+  display: block;
+  box-sizing: border-box;
+  width: 85%;
+  max-width: 370px;
+  height: 60px;
+  margin: 0 auto;
+  border: 4px solid #333333;
+  border-radius: 0;
+  background-color: white;
+  color: black;
+  font-family: inherit;
+  font-size: 25px;
+  text-align: center;
+  outline: none;
+}
+
+#id-input:focus {
+  border-color: #555555;
+}
+
+/* LOGIN 버튼 */
+.login-submit {
+  display: block;
+  width: 75%;
+  max-width: 305px;
+  height: 68px;
+  margin: 24px auto 0;
+  background-color: #DA0202;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 34px;
+  font-weight: normal;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.login-submit:hover {
+  background-color: #B00000;
+}
+
+/* 로그인 실패 메시지 */
+#login-error {
+  color: #DA0202;
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+
+#login-error:empty {
+  display: none;
+}
   </style>
 </head>
 
@@ -273,12 +399,30 @@
 
 <!-- !!!!여기서부터 작동시킬 페이지들!!!! -->
   <!-- 로그인 화면 -->
-  <div id="login-page">
-    <p>ID를 입력하세요.</p>
-    <input id="id-input" type="text" />
-    <button onclick="checkLogin()">확인</button>
-    <p id="login-error" style="color: #ff4444;"></p>
+<!-- 로그인 화면 -->
+<div id="login-page">
+  <div class="login-header">
+    <button class="login-close"
+      onclick="document.getElementById('id-input').value = '';
+               document.getElementById('login-error').innerText = '';">
+      ✖
+    </button>
   </div>
+
+  <div class="login-divider"></div>
+
+  <div class="login-content">
+    <p>ID를 입력하세요.</p>
+
+    <input id="id-input" type="text" autocomplete="off"/>
+
+    <button class="login-submit" onclick="checkLogin()">
+      LOGIN
+    </button>
+
+    <p id="login-error"></p>
+  </div>
+</div>
 
     <!-- guide 페이지 -->
 <div id="guide" class="hidden" style="padding: 3em; text-align: left; text-align: left; max-width: 700px; margin: 0 auto; background: white; border: 3px solid #DA0202; border-radius: 10px; color: black;">
