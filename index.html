@@ -152,107 +152,37 @@
       width: 200px;
       margin-bottom: 1em;
     }
+  
+/* Login and authentication */
+#login-page { box-sizing:border-box; width:90%; max-width:380px; margin:20px auto; background:#fafafa; border:1px solid #b5b5b5; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,.06),0 16px 35px rgba(0,0,0,.15); overflow:hidden; animation:loginFloat 1.5s cubic-bezier(.16,1,.3,1) both; }
+.login-header { display:flex; justify-content:flex-end; align-items:center; padding:8px 14px; background:#eaeaea; }
+.login-close { position:relative; display:block; width:24px; height:24px; background:#DA0202; border-radius:5px; }
+.login-close::before,.login-close::after { content:''; position:absolute; left:50%; top:50%; width:14px; height:2.8px; background:white; border-radius:1px; transform:translate(-50%,-50%) rotate(45deg); }
+.login-close::after { transform:translate(-50%,-50%) rotate(-45deg); }
+.login-divider { height:1px; background:#ccc; }
+.login-content { padding:25px 20px 30px; }
+.login-content > p:first-child { margin:0 0 16px; }
+#id-input { box-sizing:border-box; width:210px; max-width:100%; height:34px; border:1px solid #aaa; border-radius:5px; background:white; color:#333; text-align:center; font-family:inherit; outline-color:#999; }
+.login-content button { font-family:inherit; }
+#login-error:empty { display:none; }
+@keyframes loginFloat { from { opacity:0; transform:translateY(18px); filter:blur(3px); } to { opacity:1; transform:translateY(0); filter:blur(0); } }
+#auth-content { padding:26px 23px 28px; text-align:left; color:#333; font-size:13px; line-height:1.8; }
+.auth-label { color:#DA0202; font-weight:bold; }
+#auth-name { margin-left:12px; font-size:14px; }
+.auth-status { font-family:monospace; font-style:italic; color:#808080; min-height:24px; }
+#auth-status1 { margin:3px 0 19px; }
+#auth-status2 { margin:0 0 20px; }
+#auth-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px 12px; margin:8px 0 12px; font-family:monospace; }
+.auth-step { visibility:hidden; }
+.auth-step.auth-visible { visibility:visible; animation:authReveal .45s ease both; }
+@keyframes authReveal { from {opacity:0;transform:translateY(4px)} to {opacity:1;transform:translateY(0)} }
+#auth-track { height:4px; background:#dedede; border-radius:3px; overflow:hidden; }
+#auth-progress { height:100%; width:0; background:#DA0202; border-radius:3px; transition:width 1.5s ease-in-out; }
+#auth-welcome { text-align:center; margin-top:20px; font-size:14px; letter-spacing:1px; font-weight:500; }
+#login-page.auth-exit { animation:authExit .6s ease-in both; }
+@keyframes authExit { to {opacity:0;transform:translateY(-12px);filter:blur(3px)} }
 
-  /* 로그인 팝업 창 */
-/* ===== 로그인 화면 ===== */
-
-/* 로그인 창 전체 */
-#login-page {
-  box-sizing: border-box;
-  width: 90%;
-  max-width: 380px;
-  margin: 20px auto;
-  background-color: #fafafa;
-  border: 1px solid #b5b5b5;
-  border-radius: 12px;
-  box-shadow:
-    0 4px 8px rgba(0, 0, 0, 0.06),
-    0 16px 35px rgba(0, 0, 0, 0.15);
-  overflow: hidden;
-  animation: loginFloat 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* 로그인 창 상단 헤더 */
-.login-header {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  padding: 8px 14px;
-  background-color: #eaeaea;
-}
-
-/* 우측 상단 X 표시 */
-.login-close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #DA0202;
-  color: white;
-  width: 24px;
-  height: 24px;
-  font-size: 20px;
-  font-weight: bold;
-  line-height: 1;
-  border-radius: 5px;
-}
-
-/* 헤더 아래 회색 구분선 */
-.login-divider {
-  height: 1px;
-  background-color: #ccc;
-}
-
-/* 로그인 창 내부 여백 */
-.login-content {
-  padding: 25px 20px 30px;
-}
-
-/* ID 입력 안내 문구 */
-.login-content > p:first-child {
-  margin: 0 0 16px;
-}
-
-/* ID 입력란 */
-#id-input {
-  box-sizing: border-box;
-  width: 210px;
-  max-width: 100%;
-  height: 34px;
-  border: 1px solid #aaa;
-  border-radius: 5px;
-  background-color: white;
-  color: #333;
-  text-align: center;
-  font-family: inherit;
-  outline-color: #999;
-}
-
-/* LOGIN 버튼: 기존 규격 및 폰트 유지 */
-.login-content button {
-  font-family: inherit;
-}
-
-/* 오류 메시지가 없을 때 여백 제거 */
-#login-error:empty {
-  display: none;
-}
-
-/* 로그인 창 등장 애니메이션 */
-@keyframes loginFloat {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-    filter: blur(3px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-/* ===== 로그인 화면 끝 ===== */
-  </style>
+</style>
 </head>
 
 <!-- !!!!여기서부터 BODY!!!! -->
@@ -373,20 +303,25 @@
 
 <!-- !!!!여기서부터 작동시킬 페이지들!!!! -->
   <!-- 로그인 화면 -->
-<div id="login-page">
-  <div class="login-header">
-    <span class="login-close">✖</span>
+  <div id="login-page">
+    <div class="login-header"><span class="login-close" aria-hidden="true"></span></div>
+    <div class="login-divider"></div>
+    <div id="login-form" class="login-content">
+      <p>ID를 입력하세요.</p>
+      <input id="id-input" type="text" />
+      <br><button onclick="checkLogin()">LOGIN</button>
+      <p id="login-error" style="color:#ff4444;"></p>
+    </div>
+    <div id="auth-content" class="hidden" aria-live="polite">
+      <div id="auth-id" class="auth-step"><span class="auth-label">[ ID ]</span><span id="auth-name"></span></div>
+      <div id="auth-status1" class="auth-status"></div>
+      <div id="auth-info" class="auth-step"><span class="auth-label">[ INFO ]</span></div>
+      <div id="auth-stats" class="auth-step"></div>
+      <div id="auth-status2" class="auth-status"></div>
+      <div id="auth-track" class="auth-step"><div id="auth-progress"></div></div>
+      <div id="auth-welcome" class="auth-step">접속을 환영합니다.</div>
+    </div>
   </div>
-  <div class="login-divider"></div>
-  <div class="login-content">
-    <p>ID를 입력하세요.</p>
-    <input id="id-input" type="text" />
-    <br>
-    <button onclick="checkLogin()">LOGIN</button>
-    <p id="login-error" style="color: #ff4444;"></p>
-  </div>
-
-</div>
 
     <!-- guide 페이지 -->
 <div id="guide" class="hidden" style="padding: 3em; text-align: left; text-align: left; max-width: 700px; margin: 0 auto; background: white; border: 3px solid #DA0202; border-radius: 10px; color: black;">
@@ -1397,29 +1332,54 @@
     const outputIds = ['gym-result', 'library-result'];
     
 //★★★★★로그인★★★★★
+    let loginInProgress = false;
     function checkLogin() {
+      if (loginInProgress) return;
       const id = document.getElementById('id-input').value;
-      if (userData[id]) {
+      if (Object.prototype.hasOwnProperty.call(userData, id)) {
+        loginInProgress = true;
         currentUser = userData[id];
         showWelcomeMessage(currentUser.class);
       } else {
         document.getElementById('login-error').innerText = "아이디가 일치하지 않습니다.";
       }
     }
-  
-//★★★★★환영 메시지★★★★★
+
     function showWelcomeMessage(userClass) {
-      document.getElementById('login-page').classList.add('hidden');
-      const container = document.createElement('div');
-      container.classList.add('typewriter');
-      container.innerHTML = `초세계급 ${userClass} 님을 환영합니다. . .`;
-      document.body.appendChild(container);
+      const el = id => document.getElementById(id);
+      const reveal = id => el(id).classList.add('auth-visible');
+      const type = (id, message, duration) => {
+        const target = el(id);
+        Array.from(message).forEach((char, i) => {
+          setTimeout(() => { target.textContent += char; }, i * duration / message.length);
+        });
+      };
+      // Existing class field contains the talent followed by the character name.
+      el('auth-name').textContent = currentUser.name || userClass.replace(/^\S+\s+/, '');
+      ['STR','INT','OBS','POW','LUC'].forEach(stat => {
+        const item = document.createElement('span');
+        item.textContent = `${stat}  ${currentUser[stat]}`;
+        el('auth-stats').appendChild(item);
+      });
+      el('login-form').classList.add('hidden');
+      el('auth-content').classList.remove('hidden');
+      setTimeout(() => reveal('auth-id'), 300);
+      setTimeout(() => type('auth-status1', 'User identified...', 950), 800);
+      setTimeout(() => reveal('auth-info'), 1900);
+      setTimeout(() => reveal('auth-stats'), 2200);
+      setTimeout(() => type('auth-status2', 'Access authorized...', 1050), 2700);
       setTimeout(() => {
-        container.remove();
+        reveal('auth-track');
+        el('auth-progress').style.width = '100%';
+      }, 3900);
+      setTimeout(() => reveal('auth-welcome'), 5500);
+      setTimeout(() => el('login-page').classList.add('auth-exit'), 6800);
+      setTimeout(() => {
+        el('login-page').classList.add('hidden');
         showUserInfo();
-        document.getElementById('main-page').classList.remove('hidden');
+        el('main-page').classList.remove('hidden');
         pageHistory.push('main-page');
-      }, 3600);
+      }, 7400);
     }
 //★★★★★유저 인포메이션 창★★★★★
     function showUserInfo() {
