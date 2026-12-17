@@ -410,42 +410,48 @@
 
     <!-- 로비:소파--> 
     <div id="sofa" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[소파]</span><br><br>갈색 천으로 덮인 푹신해 보이는 소파.<br>벽난로가 타오르는 소리를 들으며 휴식을 취할 수 있을 것 같다.</p>
+    <p><span style="font-weight: bold;">[로비]<br>[소파]</span><br><br>갈색 천으로 덮인 푹신해 보이는 소파.<br>벽난로가 타오르는 소리를 들으며 휴식을 취할 수 있을 것 같다.</p>
     <button id="sit" onclick="goTodel('sofa1', 'sit')">앉는다</button><br>
     <button class="nav-button" onclick="goTo('lobby')">나가기</button>
  </div>
 
-      <!-- 로비:라운지:소파에 앉기 --> 
+      <!-- 로비:소파에 앉기 --> 
     <div id="sofa1" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[소파]</span><br><br>소파에 앉아 있으니 벽을 장식한 오래된 그림들이 눈에 들어온다.<br>하나같이 멋들어지게 세공된 액자 안에 들어 있지만, 그림의 분위기나 화풍은 제각각이다.<br><br>가장 마음에 드는 그림을 하나 찾아볼까?</p>
+    <p><span style="font-weight: bold;">[로비]<br>[소파]</span><br><br>소파에 앉아 있으니 벽을 장식한 오래된 그림들이 눈에 들어온다.<br>하나같이 멋들어지게 세공된 액자 안에 들어 있지만, 그림의 분위기나 화풍은 제각각이다.<br><br>가장 마음에 드는 그림을 하나 찾아볼까?</p>
     <button onclick="goTo('sofa1-1')">섬세한 묘사의 정물화</button><br>
     <button onclick="goTo('sofa1-2')">과감한 터치의 추상화</button><br>
     <button onclick="goTo('sofa1-3')">그림은 모르겠고 졸음이 몰려온다...</button>
  </div>
 
-    <!-- 로비:라운지:소파 1-1 --> 
+    <!-- 로비:소파 1-1 --> 
     <div id="sofa1-1" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[소파]</span><br><br>
+    <p><span style="font-weight: bold;">[로비]<br>[소파]</span><br><br>
 섬세한 터치의 정물화가 눈에 띈다. 바구니 안에 가지런히 담긴 과일들을 묘사한 그림이다.<br>계속 보다 보니 배가 고파지는 것 같기도...<br>레스토랑이라도 가 볼까?</p>
     <button class="nav-button" onclick="goTo('lobby')">나가기</button>
  </div>
 
-      <!-- 로비:라운지:소파 1-2 --> 
+      <!-- 로비:소파 1-2 --> 
     <div id="sofa1-2" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[소파]</span><br><br>추상화는 벽 아래쪽에 걸려 있다.<br>예술혼이 느껴지는 펜 터치가 매력적이다...<br>어라? 자세히 보니 액자 위에서 무언가 반짝거리고 있다. 코인이다!<br><br><span style="font-weight: bold;">1코인을 획득했다.</span></p>
+    <p><span style="font-weight: bold;">[로비]<br>[소파]</span><br><br>추상화는 벽 아래쪽에 걸려 있다.<br>예술혼이 느껴지는 펜 터치가 매력적이다...<br>어라? 자세히 보니 액자 위에서 무언가 반짝거리고 있다. 코인이다!<br><br><span style="font-weight: bold;">1코인을 획득했다.</span></p>
     <button class="nav-button" onclick="goTo('lobby')">나가기</button>
  </div>
 
-      <!-- 로비:라운지:소파 1-3 --> 
+      <!-- 로비:소파 1-3 --> 
     <div id="sofa1-3" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[소파]</span><br><br>그림은 모르겠고, 따뜻한 곳에 앉아 있으니 졸음이 쏟아진다...<br>잠깐 꾸벅 졸고 말았다.<br>잠도 깰 겸, 바깥 구경이라도 다녀올까?</p>
+    <p><span style="font-weight: bold;">[로비]<br>[소파]</span><br><br>그림은 모르겠고, 따뜻한 곳에 앉아 있으니 졸음이 쏟아진다...<br>잠깐 꾸벅 졸고 말았다.<br>잠도 깰 겸, 바깥 구경이라도 다녀올까?</p>
     <button class="nav-button" onclick="goTo('lobby')">나가기</button>
  </div>
-  
-    <!-- 로비:카운터 --> 
+
+      <!-- 로비:벽난로 --> 
     <div id="fireplace" class="hidden">
-    <p><span style="font-weight: bold;">[로비]<br>[카운터]</span><br><br>보통이라면 직원이 서 있어야 할 카운터 너머에는 아무도 없다. 가까이 다가가자 공증인의 목소리가 울린다.<br><br><em>"섬 내부는 잘 돌아보고 계신가요?"</em><br><br><em>"꼼꼼히 둘러봐 주신 분들을 위해 작은 퀴즈를 준비했습니다. 기분이 내키신다면 말을 걸어 주세요. 잠시 쉬어가고 싶으실 때는 잡담을 주고받는 것도 좋겠죠."</em></p>
-    <button onclick="goTo('notary')">공증인과 대화하기</button><br>
+    <p><span style="font-weight: bold;">[로비]<br>[벽난로]</span><br><br>로비 벽 한쪽을 메우다시피 할 정도로 큰 벽난로.<br>가까이 가자 뜨거운 열기가 느껴진다.<br>벽난로 안에서 장작이 부지런히 타오르는 것이 보인다.</p>
+    <button id="firebtn" onclick="makefire('firebtn')">장작을 더 넣는다</button><br>
+    <button class="nav-button" onclick="goTo('lobby')">나가기</button>
+ </div>
+
+      <!-- 로비:벽난로1 --> 
+    <div id="fireplace1" class="hidden">
+    <p><span style="font-weight: bold;">[로비]<br>[벽난로]</span><br><br>장작을 넣자 불길이 한층 거세졌다.<br>화롯집게로 몇 번 뒤적이자 새 장작이 타는 소리가 기분 좋게 들려온다...<br>어라? 화롯집게가 놓여 있던 곳에서 코인 하나를 발견했다.<br><br><span style="font-weight: bold;">1코인을 획득했다.</span></p>
     <button class="nav-button" onclick="goTo('lobby')">나가기</button>
  </div>
 
@@ -507,45 +513,6 @@
     <button onclick="goTo('sofa')">소파</button>
     <button onclick="goTo('bookshelf')">책꽂이</button><br>
     <button class="nav-button" onclick="goTo('lobby')">나가기</button>
- </div>
-
-    <!-- 로비:라운지:소파 --> 
-    <div id="sofa" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[라운지]<br>[소파]</span><br><br>
-    멋들어진 흰색 소파가 여러 개 놓여 있다. 누군가를 기다릴 때 앉아 있기 딱일 것 같다. 잠깐 앉아서 휴식을 취해 볼까?</p>
-    <button id="sit" onclick="goTodel('sofa1', 'sit')">앉는다</button><br>
-    <button class="nav-button" onclick="goTo('waitingspace')">나가기</button>
- </div>
-  
-      <!-- 로비:라운지:소파에 앉기 --> 
-    <div id="sofa1" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[라운지]<br>[소파]</span><br><br>
-    소파를 감싸고 있는 천의 촉감은 무척 부드럽고, 등을 받치는 쿠션은 딱 좋을 정도로 푹신하다.<br>창문 너머로 들어오는 햇빛을 받으며 계속 앉아 있으니 어쩐지 졸음이 쏟아진다...</p>
-    <button onclick="goTo('sofa1-1')">잠깐 눈을 붙인다</button><br>
-    <button onclick="goTo('sofa1-2')">졸음은 기합으로 이겨낸다!</button><br>
-    <button onclick="goTo('sofa1-3')">소파의 재질을 탐구하며 졸음을 잊어 본다</button>
- </div>
-
-    <!-- 로비:라운지:소파 1-1 --> 
-    <div id="sofa1-1" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[라운지]<br>[소파]</span><br><br>
-    어차피 자유시간이겠다, 잠깐 휴식을 취해서 안 될 것도 없겠지... 잠시 눈을 감기로 한다.<br><br>... ...<br><br>얼마나 시간이 지난 거지? 눈을 떠 보니 머리맡에 코인이 하나 놓여 있다. 그 옆에는... 쪽지?
-    <br><em>'일상 속에서 숨을 돌리는 시간은 중요합니다. 휴식의 소중함을 아는 당신에게.'</em><br>무척 기분 좋은 수면이었다. <span style="font-weight: bold;">1코인을 획득했다.</span></p>
-    <button class="nav-button" onclick="goTo('waitingspace')">나가기</button>
- </div>
-
-      <!-- 로비:라운지:소파 1-2 --> 
-    <div id="sofa1-2" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[라운지]<br>[소파]</span><br><br>
-    모처럼 나왔는데 잠이나 자고 있을 수는 없지! 졸음은 기합으로 이겨낸다.<br>벌떡! 자리에서 일어났다... 세수라도 하고 올까?</p>
-    <button class="nav-button" onclick="goTo('waitingspace')">나가기</button>
- </div>
-
-      <!-- 로비:라운지:소파 1-3 --> 
-    <div id="sofa1-3" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[라운지]<br>[소파]</span><br><br>
-    음. 이 천은 벨벳인 걸까? 촉감이 아주 고급스럽군...<br>소파를 구석구석 살펴보며 졸음을 잊어 보려고 노력했다.<br>여기저기 들여다보다 보니 소파 아래쪽에 떨어진 코인을 하나 발견했다. 이거, 눈이 번쩍 뜨이네!<br>무척 기분 좋은 수면이었다.<span style="font-weight: bold;">1코인을 획득했다.</span></p>
-    <button class="nav-button" onclick="goTo('waitingspace')">나가기</button>
  </div>
   
     <!-- 로비:라운지:책꽂이 --> 
@@ -1485,7 +1452,7 @@ function goTo(page) {
   clearOutputs();
   pageHistory.push(page);
   //[중요]특정 페이지 진입 시 스탯(코인 등)변동
-  if (['notary3-2','flowerpage','sofa1-1','sofa1-3','feed2'].includes(page)) {
+  if (['notary3-2','flowerpage','sofa1-2','fireplace1','feed2'].includes(page)) {
     currentUser.coin = (currentUser.coin || 0) + 1;
     updateCoinDisplay();
   }
@@ -1661,17 +1628,19 @@ function openfridge(buttonId) {
     result.innerText = "열심히 문을 당겨 봤지만... 꿈쩍도 하지 않는다. 힘이 부족해...!";
   }
 }
-//★★★★★토스트★★★★★
-function maketoast(buttonId) {
-  if (currentUser.bread === 1) {
+    
+//★★★★★벽난로★★★★★
+function makefire(buttonId) {
+  if (currentUser.fire === 1) {
     // 버튼 제거
     const btn = document.getElementById(buttonId);
     if (btn) btn.remove();  // 단 한 번만 제거
-    goTo('toaster');
+    goTo('fireplace1');
   } else {
-    alert("식빵을 가지고 있지 않다. 어디 있으려나?");
+    alert("장작을 가지고 있지 않다. 둘러보면 찾을 수 있으려나?");
   }
 }
+    
 //★★★★★토스트 굽기★★★★★
 function toasttime(buttonId) {
   if (currentUser.LUC <= 2) {
