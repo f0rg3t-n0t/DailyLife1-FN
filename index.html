@@ -384,21 +384,20 @@
   <!-- 스타팅 포인트 -->  
   <div id="starting-point" class="hidden">
     <p><span style="font-weight: bold;">[건물 입구]</span><br><br><p>거대한 저택의 현관 앞.<br>현관과 벽, 창문과 지붕에 이르기까지 모든 부분이 섬세하게 꾸며진 오래된 건물의 모습이 눈에 들어온다.<br>희게 쌓인 눈 사이로 지붕에 칠해진 붉은색이 조금씩 엿보인다.<br>벽돌 사이로 겹겹이 쌓인 시간의 무게가 느껴지는 것 같은 장소…<br>이 현관을 기점 삼아 건물 안으로 들어가거나, 다른 시설물을 둘러보고 돌아올 수 있을 것 같다.</p>    
-    <button onclick="goTo('inside')">건물 안으로 들어간다</button>
-    <button onclick="goTo('outside')">건물 밖으로 나간다</button>
+    <button onclick="goToWithSound('inside','zzapwalk_inside.mp3')">건물 안으로 들어간다</button><br>
+    <button onclick="goToWithSound('outside','zzapwalk_outside.mp3')">건물 밖으로 나간다</button>
   </div>
 
   <!-- 내부 1층 --> 
   <div id="inside" class="hidden">
     <p><span style="font-weight: bold;">[건물 1층]</span><br><br>원목으로 된 바닥이 아늑한 느낌을 주는 건물 1층.<br>정면에는 상당히 넓은 <span style="color: #DA0202;">로비</span>가 보이고, 로비 뒤편에는 뒤편에는 구식 <span style="color: #DA0202;">엘리베이터</span>가 배치되어 있다.<br>로비를 지나쳐 안쪽으로 들어가면 <span style="color: #DA0202;">레스토랑</span>과 <span style="color: #DA0202;">카페</span>, 그리고 <span style="color: #DA0202;">응접실</span>로 이어지는 듯하다.</p>
-    <button onclick="goTo('lobby')">로비</button><br>
-    <button onclick="goTo('elevator')">엘리베이터</button>
-    <button onclick="goTo('restaurant')">레스토랑</button><br>
-    <button onclick="goTo('cafe')">카페</button>
+    <button onclick="goTo('lobby')">로비</button>
+    <button onclick="goTo('elevator')">엘리베이터</button><br>
+    <button onclick="goTo('restaurant')">레스토랑</button>
+    <button onclick="goTo('cafe')">카페</button><br>
     <button onclick="goTo('guestroom')">응접실</button><br>
     <button class="nav-button" onclick="goTo('starting-point')">건물 입구로 돌아가기</button>
   </div>
-
 
     <!-- 로비 --> 
     <div id="lobby" class="hidden">
@@ -456,42 +455,34 @@
  </div>
 
   
-    <!-- 로비:카운터:notary --> 
-    <div id="notary" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[카운터]<br>[공증인]</span><br><br>스피커를 통해 흘러나오는 목소리는 정중하고 부드럽다.<br><em>"어떤 일을 도와드릴까요?"</em></p>
-    <button id="nota1" onclick="goTodel('notary1', 'nota1')">이 섬에 대해서</button><br>
-    <button id="nota2" onclick="goTodel('notary2', 'nota2')">초세계급 기록자 로렘에 대해서</button><br>
-    <button id="nota3" onclick="goTodel('notary3', 'nota3')">공증인에 대해서</button><br>
-    <button onclick="goTo('notary4')">퀴즈를 푼다</button><br>
-    <button class="nav-button" onclick="goTo('counter')">대화를 끝낸다</button>
- </div>
-    <!-- 로비:카운터:notary1 --> 
-    <div id="notary1" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[카운터]<br>[공증인]</span><br><br><em>"이 섬은 미래기관에서 초세계급 여러분을 위해 준비한 시설입니다. <br>본래대로라면 올해 안에 외부에 정식 공개될 예정이었지만… 로렘 님의 추도식을 위해 공개를 앞당기게 되었습니다. 그러다 보니 아직 마땅한 이름조차 없는 장소가 되었지만요.<br>여러분이 계신 동안 섬 이름 공모전이라도 하는 것이 좋을까요? 하하…"</em></p>
-    <button class="nav-button" onclick="goTo('notary')">다른 이야기</button>
- </div>
-    <!-- 로비:카운터:notary2 --> 
-    <div id="notary2" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[카운터]<br>[공증인]</span><br><br><em>"아시다시피 로렘 님께서는 그 누구보다도 미래기관을 위하는 분이셨습니다.<br>이렇게 초세계급 여러분을 불러모으신 것도 본인을 위해서라기보다는 미래기관, 그리고 인류의 희망을 위해서가 아닐까요."</em></p>
-    <button class="nav-button" onclick="goTo('notary')">다른 이야기</button>
- </div>
-    <!-- 로비:카운터:notary3 --> 
-    <div id="notary3" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[카운터]<br>[공증인]</span><br><br><em>"저는 로렘 님의 유언을 절차대로 집행하기 위해 만들어진 공증인 AI입니다. <br>이곳에 머무르시는 여러분의 편의를 위해 안내와 통번역을 포함한 다양한 역할도 함께 수행하고 있습니다. <br>섬 어디서든 말을 걸어 주시면 응답하겠습니다."</em></p>
-    <button id="nota3-1" onclick="goTodel('notary3-1', 'nota3-1')">AI보다는 사람이 좋다고 항의한다</button>
-    <button id="nota3-2" onclick="goTodel('notary3-2', 'nota3-2')">잘 부탁한다고 인사한다</button><br>
- </div>
-    <!-- 로비:카운터:notary3-1 --> 
-    <div id="notary3-1" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[카운터]<br>[공증인]</span><br><br><em>"그렇군요… 희망에 부응할 수 없어 유감입니다."</em><br><br>공증인은 풀이 죽은 것 같다.</p>
-    <button class="nav-button" onclick="goTo('notary')">다른 이야기</button>
- </div>
-    <!-- 로비:카운터:notary3-2 --> 
-    <div id="notary3-2" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[카운터]<br>[공증인]</span><br><br><em>"네, 잘 부탁드립니다. 초세계급 여러분의 편의를 위해 최선을 다하겠습니다."</em><br><br>공증인과 인사를 하자, 어느새 카운터 위에 반짝이는 코인이 하나 올라와 있다. 이건 선물일까?<br><span style="font-weight: bold;">1코인을 획득했다.</span></p>
-    <button class="nav-button" onclick="goTo('notary')">다른 이야기</button>
- </div>
-      <!-- 로비:카운터:notary4 --> 
+
+
+<!-- 응접실 --> 
+<div id="guestroom" class="hidden">
+<p><span style="font-weight: bold;">[응접실]</span><br><br>주위의 방해를 받지 않고 조용히 대화를 나눌 수 있는 응접실. 목제 <span style="color: #DA0202;">테이블</span>을 사이에 두고 <span style="color: #DA0202;">의자</span> 두 개가 놓여 있다.<br>방에는 큰 창문이 나 있어 바깥 풍경이 내다보인다. 눈이 끊임없이 내리는 중이다…</p>
+<button onclick="goTo('guestroom1')">의자에 앉아 본다</button><br>
+<button onclick="goTo('guestroom2')">테이블을 살펴본다</button><br>
+<button class="nav-button" onclick="goTo('inside')">나가기</button>
+</div>
+
+<!-- 응접실:의자 --> 
+<div id="guestroom1" class="hidden">
+<p><span style="font-weight: bold;">[응접실]<br>[의자]</span><br><br>의자에 앉자 창문을 마주보는 모양새가 되었다.<br>응접실이라고는 해도, 마주앉아 상담할 사람이 없는데...<br>그렇게 생각하고 있으면, 허공에서 목소리가 들려온다.<br><br><em>"저택 내부는 잘 둘러보고 계신가요?<br>이 산지는 넓으니, 길을 잃지 않도록 조심하시기 바랍니다."</em></p>
+<button onclick="goTo('notary')">공증인과 대화한다</button>
+<button class="nav-button" onclick="goTo('guestroom')">나가기</button>
+</div>
+
+<!-- 로비:카운터:notary --> 
+<div id="notary" class="hidden">
+<p><span style="font-weight: bold;">[로비]/[카운터]<br>[공증인]</span><br><br>스피커를 통해 흘러나오는 목소리는 정중하고 부드럽다.<br><em>"어떤 일을 도와드릴까요?"</em></p>
+<button id="nota1" onclick="goTodel('notary1', 'nota1')">이 섬에 대해서</button><br>
+<button id="nota2" onclick="goTodel('notary2', 'nota2')">초세계급 기록자 로렘에 대해서</button><br>
+<button id="nota3" onclick="goTodel('notary3', 'nota3')">공증인에 대해서</button><br>
+<button onclick="goTo('notary4')">퀴즈를 푼다</button><br>
+<button class="nav-button" onclick="goTo('counter')">대화를 끝낸다</button>
+</div>
+
+        <!-- 로비:카운터:notary4 --> 
     <div id="notary4" class="hidden">
     <p><span style="font-weight: bold;">[로비]/[카운터]<br>[공증인]</span><br><br><em>"그럼 문제입니다. 초세계급 기록자 로렘 님의 생년월일을 아시는지요?"</em><br><br>8자리 숫자로 대답하자.</p>
     <input type="text" id="secret-code-input">
@@ -501,67 +492,60 @@
     <p id="secret-code-result"></p>
     <button class="nav-button" onclick="goTo('notary')">다른 이야기</button>
  </div>
-      <!-- 로비:카운터:notary5 --> 
-    <div id="notary5" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[카운터]<br>[공증인]</span><br><br><em>"정답입니다! 꽤 먼 곳까지 둘러보셨군요."</em><br><br>짝짝짝, 박수 소리가 울리나 싶더니 어느새 카운터 위에 동전 두 개가 놓여 있다. 퀴즈를 맞힌 보상인 것 같다.<br><span style="font-weight: bold;">2코인을 획득했다.</span></p>
-    <button class="nav-button" onclick="goTo('notary')">다른 이야기</button>
- </div>
-  
-    <!-- 로비:라운지 --> 
-    <div id="waitingspace" class="hidden">
-    <p><span style="font-weight: bold;">[로비]<br>[라운지]</span><br><br>카운터 앞쪽에 배치된 라운지. <span style="color: #DA0202;">소파</span>에 앉아 잠시 쉬어가거나 담소를 나누기에 좋은 곳이다.<br>라운지 양쪽으로는 큰 유리창이 나 있어 섬의 풍경이 한눈에 들어온다.<br>잔잔한 파도가 치는 바닷가, 그 위를 평화롭게 날아다니는 바닷새들…<br>라운지 중앙에는 무료함을 달래기 위해서인지 작은 <span style="color: #DA0202;">책꽂이</span>가 설치되어 있다. </p>
-    <button onclick="goTo('sofa')">소파</button>
-    <button onclick="goTo('bookshelf')">책꽂이</button><br>
-    <button class="nav-button" onclick="goTo('lobby')">나가기</button>
- </div>
-  
-    <!-- 로비:라운지:책꽂이 --> 
-    <div id="bookshelf" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[라운지]<br>[책꽂이]</span><br><br>
-    책의 종류는 많지 않다. 미래기관이나 초세계급에 대한 책자가 대부분이다.<br>살짝 살펴볼까?</p>
-    <button onclick="goToWithSound('book1','zzapbook.mp3')">《섬 안내서》</button><br>
-    <button onclick="goToWithSound('book2','zzapbook.mp3')">《궁금해요! 초세계급 A to Z》</button><br>
-    <button onclick="goToWithSound('book3','zzapbook.mp3')">《미래기관 연감》</button><br>
-    <button class="nav-button" onclick="goTo('waitingspace')">나가기</button>
- </div>
 
+  
+<!-- 응접실:테이블 --> 
+<div id="guestroom2" class="hidden">
+<p><span style="font-weight: bold;">[응접실]<br>[테이블]</span><br><br>무거워 보이는 테이블. 손으로 더듬어 보자 나뭇결이 느껴진다.<br>테이블 한쪽에는 책 몇 권이 놓인 한 단짜리 책꽂이가 배치되어 있다.</p>
+<button onclick="goTo('bookshelf')">책꽂이</button>
+<button class="nav-button" onclick="goTo('guestroom')">나가기</button>
+</div>
 
-    <!-- 로비:라운지:책1 --> 
-    <div id="book1" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[라운지]<br>[책꽂이]</span><br><br>
-    흰 표지의 책.<br><br>섬의 약도와 더불어 여러 안내가 쓰여 있다. <br><br>
-‘이 섬은 다양한 야생 새들의 서식지입니다. 특히 여러 해양 조류를 만나 보실 수 있습니다. 새들을 위해 건물의 모든 유리창에는 조류 충돌 방지 필름을 부착하고 있으니 안심하세요.’<br>…<br>
-‘몸이 찌뿌둥할 때는 운동이 특효약이라고 합니다. 바다를 바라보며 자전거 타기는 어떠신가요?’<br>…<br>
-‘섬 어딘가에는 소원을 들어 주는 마법 같은 호수가 있다고 합니다. 진심을 다해 빌면 오랜 바람이 이루어질지도 모릅니다.’ ... 등등.</p>
+<!-- 응접실:테이블:책꽂이 --> 
+<div id="bookshelf" class="hidden">
+<p><span style="font-weight: bold;">[응접실]/[테이블]<br>[책꽂이]</span><br><br>
+책의 종류는 많지 않다. 미래기관이나 초세계급에 대한 책자가 대부분이다.<br>살짝 살펴볼까?</p>
+<button onclick="goToWithSound('book1','zzapbook.mp3')">《저택 안내서》</button><br>
+<button onclick="goToWithSound('book2','zzapbook.mp3')">《궁금해요! 초세계급 A to Z》</button><br>
+<button onclick="goToWithSound('book3','zzapbook.mp3')">《미래기관 연감》</button><br>
+<button class="nav-button" onclick="goTo('waitingspace')">나가기</button>
+</div>
+
+<!-- 응접실:테이블:책1 --> 
+<div id="book1" class="hidden">
+<p><span style="font-weight: bold;">[응접실]/[테이블]<br>[책꽂이]</span><br><br>
+회색 표지의 책.<br><br>저택의 구조도와 더불어 근처 시설의 약도가 그려져 있다. 다양한 정보도 적혀 있는 듯하다.<br><br>
+‘이 산지와 저택은 미래기관의 소유로, 위치와 상세는 외부에 공개되지 않았습니다.’<br>…<br>
+‘겨울은 특히 숲이 아름다운 계절입니다. 잠시 숨을 돌리고 싶으실 때에는 침엽수림 산책을 추천드립니다.’<br>…<br>
+‘날씨가 좋은 날에는 아름다운 밤하늘을 볼 수 있습니다. 천문대의 망원경을 사용해 보세요.’ ... 등등.</p>
+<button class="nav-button" onclick="goTo('bookshelf')">나가기</button>
+</div>
+
+<!-- 응접실:테이블:책2 --> 
+ <div id="book2" class="hidden">
+<p><span style="font-weight: bold;">[응접실]/[테이블]<br>[책꽂이]</span><br><br>
+붉은색 가죽 장정의 책.<br><br>초세계급으로 선발된 인원들에 대한 소개를 담고 있다.<br><br>초세계급의 평균 신장은 nnn cm, 2026년 기준 평균 연령은 만 29.8세…<br>…<br>이 기록에도 델의 손길이 닿은 걸까?</p>
+<button class="nav-button" onclick="goTo('bookshelf')">나가기</button>
+</div>
+
+<!-- 응접실:테이블:책3 --> 
+ <div id="book3" class="hidden">
+<p><span style="font-weight: bold;">[응접실]/[테이블]<br>[책꽂이]</span><br><br>
+두꺼운 회색 표지의 책.<br><br>미래기관의 설립 과정과 활동 기록을 정리했다.<br><br>미래기관이 설립된 연도는 2000년, 올해는 설립 26년째...<br>미래기관은 세상을 더 나은 곳으로 만들기 위해 여러 방면으로 기여해 왔다.<br>모두가 기억하는 성과도, 기억 속에서 흐려진 소소한 실적도...<br>전부 우리가 만들어 온 것이다.</p>
     <button class="nav-button" onclick="goTo('bookshelf')">나가기</button>
  </div>
 
-      <!-- 로비:라운지:책2 --> 
-    <div id="book2" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[라운지]<br>[책꽂이]</span><br><br>
-푸른색 표지의 책.<br><br>초세계급으로 선발된 인원들에 대한 소개를 담고 있다.<br><br>초세계급의 평균 신장은 168.4cm, 2025년 기준 평균 연령은 만 29.8세…<br>…<br>…이런 정보까지 기록했다고?</p>
-    <button class="nav-button" onclick="goTo('bookshelf')">나가기</button>
- </div>
-
-    <!-- 로비:라운지:책3 --> 
-    <div id="book3" class="hidden">
-    <p><span style="font-weight: bold;">[로비]/[라운지]<br>[책꽂이]</span><br><br>
-    두꺼운 회색 표지의 책.<br><br>미래기관의 설립 과정과 활동 기록을 정리했다.<br><br>미래기관이 설립된 연도는 2000년. 그 이후 범지구적 과제를 해결하기 위해 다방면의 활동을 거듭해 왔다.<br>미래기관 설립으로부터 25년이 지난 지금도 인류는 수많은 역경을 마주하고 있지만, 우리의 노력은 분명 세상을 조금 더 나은 곳으로 만들었을 것이다.</p>
-    <button class="nav-button" onclick="goTo('bookshelf')">나가기</button>
- </div>
-  
     <!-- 로비:엘리베이터 --> 
     <div id="elevator" class="hidden">
-    <p><span style="font-weight: bold;">[엘리베이터]</span><br><br>유리로 되어 있어 내부가 전부 들여다보이는 엘리베이터.<br>이 건물은 엘리베이터 주변의 공간이 뻥 뚫린 구조로 설계된 모양이다. 층고가 꽤 높아 보이는데 몇 층까지 있는 걸까...</p>
+    <p><span style="font-weight: bold;">[엘리베이터]</span><br><br>영화에서나 볼 법한 구식 엘리베이터.<br>LED 패널 대신 각 층의 숫자가 새겨진 버튼이 달려 있다.<br>엘리베이터 문은 수동 개폐식이다.</p>
     <button onclick="goTo('elevator1')">탑승한다</button><br>
     <button class="nav-button" onclick="goTo('inside')">나가기</button>
  </div>      
   
       <!-- 로비:엘리베이터:탑승 --> 
     <div id="elevator1" class="hidden">
-    <p><span style="font-weight: bold;">[엘리베이터]</span><br><br>원하는 층으로 이동할 수 있다.<br>하지만 3층 이상부터는 정비 중인지, 버튼을 눌러도 불이 들어오지 않는다.</p>
-    <button onclick="goToWithSound('inside','zzapelevator.mp3')">1층</button><br>
-    <button onclick="goToWithSound('2ndfloor','zzapelevator.mp3')">2층</button><br>
+    <p><span style="font-weight: bold;">[엘리베이터]</span><br><br>지금은 정비 중인지, 버튼을 눌러도 움직이는 것 같지는 않다.<br>위층에는 어떤 시설이 있으려나?</p>
+    <button class="nav-button" onclick="goTo('inside')">나가기</button>
  </div>     
   
     <!-- 레스토랑 --> 
