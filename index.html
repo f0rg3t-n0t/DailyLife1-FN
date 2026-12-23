@@ -590,17 +590,20 @@
     <button class="nav-button" onclick="goTo('restaurant')">나가기</button>
   </div>
 
-<!-- 레스토랑 카운터--> 
-<div id="rescounter" class="hidden">
-<p><span style="font-weight: bold;">[레스토랑]/[카운터]</span><br><br>카운터 메뉴판에는 다양한 문화권과 취향을 고려한 듯, 폭넓은 종류의 메뉴가 적혀 있다.<br>매일 바뀌는 '오늘의 추천 메뉴'도 확인할 수 있다.<br>오늘의 추천 메뉴는 야채편백찜과 뵈프 부르기뇽.<br>원하는 음식을 <span style="color: #DA0202;">주문</span>해 보자.<br>그리고… '<span style="color: #DA0202;">랜덤 푸드 공모전</span>'이라고 적힌 투표함? 이건 뭘까?</p>
-    <button onclick="goTo('order')">음식을 주문한다</button><br>
-    <button onclick="goTo('rdfdgmz')">랜덤 푸드 공모전</button><br>
-    <button class="nav-button" onclick="goTo('restaurant')">나가기</button>
-  </div>
+    <!-- 레스토랑 주문 -->
+  <div id="order" class="hidden">
+  <p><span style="font-weight: bold;">[레스토랑]/[카운터]</span><br><br>
+  원하는 메뉴를 주문하거나 랜덤 푸드 디스펜서를 이용해 보자. <br>랜덤 디스펜서를 사용하면 소량의 맛보기 메뉴를 무작위로 먹어 볼 수 있다고 한다.<br>디스펜서 사용은 1일 3회 제한이 있는 모양이지만...</p>
+  <button onclick="selectDrink('vegi')">야채편백찜</button>
+  <button onclick="selectDrink('beef')">뵈프 부르기뇽</button>
+  <button onclick="selectRandomDrink()">랜덤</button>
+  <p id="drink-result" style="margin-top: 2em; font-weight: bold;"></p>
+  <button class="nav-button" onclick="goTo('rescounter')">나가기</button>
+</div>
 
 <!-- 레스토랑 공모--> 
 <div id="rdfdgmz" class="hidden">
-<p><span style="font-weight: bold;">[레스토랑]/[카운터]</span><br><br>"랜덤 푸드 공모전. <br>당신이 원하는 음식의 이름을 적어서 제출하면 검토 후 랜덤 푸드 디스펜서에 출시될지도...<br>초세계급 여러분의 많은 참여 바랍니다!"<br>라고 쓰인 투표함이다. 한 사람당 최대 2번 공모 용지를 넣어 응모 가능한 모양이다.<br><br>투표용지 양식은 '메뉴 이름:설명'.</p>
+<p><span style="font-weight: bold;">[레스토랑]/[카운터]</span><br><br>"랜덤 푸드 공모전. 당신이 원하는 음식의 이름을 적어서 제출하면 검토 후 랜덤 푸드 디스펜서에 출시될지도...<br>초세계급 여러분의 많은 참여 바랍니다!"<br>라고 쓰인 투표함이다. 한 사람당 최대 2번 공모 용지를 넣어 응모 가능한 모양이다.<br><br>투표용지 양식은 '메뉴 이름:설명'.</p>
   <button onclick="addgongmo()">공모 용지 넣기</button>
   </div>
     <p id="gongmo-result"></p>
