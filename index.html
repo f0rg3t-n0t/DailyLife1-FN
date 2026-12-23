@@ -1300,11 +1300,11 @@ function goTo(page) {
   clearOutputs();
   pageHistory.push(page);
   //[중요]특정 페이지 진입 시 스탯(코인 등)변동
-  if (['notary3-2','flowerpage','sofa1-2','fireplace1','feed2'].includes(page)) {
+if (['notary3-2', 'flowerpage', 'sofa1-2', 'fireplace1', 'feed2', 'kanmag3'].includes(page)) {
     currentUser.coin = (currentUser.coin || 0) + 1;
     updateCoinDisplay();
   }
-  if (['notary5','pond-money','pond-nota2'].includes(page)) {
+  if (['notary5'].includes(page)) {
     currentUser.coin = (currentUser.coin || 0) + 2;
     updateCoinDisplay();
   }
@@ -1312,32 +1312,44 @@ if (['flowerobtain', 'greenhouse-flower'].includes(page)) {
   currentUser.key = 1;
   updateCoinDisplay();
 }
-    if (['street2-1-2'].includes(page)) {
-    currentUser.unicycle = true;
+    if (['multitable1'].includes(page)) {
+    currentUser.chingu = true;
     updateCoinDisplay();
   }
-    if (['pond-nota2'].includes(page)) {
-    currentUser.notalove = true;
+    if (['gumgo'].includes(page)) {
+    currentUser.chinshin = true;
     updateCoinDisplay();
   }
-      if (['pond-friend'].includes(page)) {
-    currentUser.wishticket = true;
+      if (['notary3-3'].includes(page)) {
+    currentUser.notasad = true;
     updateCoinDisplay();
   }
-          if (['fltest6'].includes(page)) {
-    currentUser.post = "아데니움이";
+        if (['notary5'].includes(page)) {
+    currentUser.notaquiz = true;
     updateCoinDisplay();
   }
-          if (['fltest7'].includes(page)) {
-    currentUser.post = "능소화가";
+          if (['star-saturn'].includes(page)) {
+    currentUser.post = "토성이";
     updateCoinDisplay();
   }
-          if (['fltest8'].includes(page)) {
-    currentUser.post = "거베라가";
+          if (['star-mercury'].includes(page)) {
+    currentUser.post = "수성이";
     updateCoinDisplay();
   }
-          if (['fltest9'].includes(page)) {
-    currentUser.post = "라벤더가";
+          if (['star-venus'].includes(page)) {
+    currentUser.post = "금성이";
+    updateCoinDisplay();
+  }
+          if (['star-mars'].includes(page)) {
+    currentUser.post = "화성이";
+    updateCoinDisplay();
+  }
+            if (['kanmag1'].includes(page)) {
+    currentUser.hotmuffin = true;
+    updateCoinDisplay();
+  }
+              if (['kanmag2'].includes(page)) {
+    currentUser.americano = true;
     updateCoinDisplay();
   }
     if (page === 'starting-point') {
