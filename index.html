@@ -383,7 +383,7 @@
   
   <!-- 스타팅 포인트 -->  
   <div id="starting-point" class="hidden">
-    <p><span style="font-weight: bold;">[건물 입구]</span><br><br><p>거대한 저택의 현관 앞.<br>현관과 벽, 창문과 지붕에 이르기까지 모든 부분이 섬세하게 꾸며진 오래된 건물의 모습이 눈에 들어온다.<br>희게 쌓인 눈 사이로 지붕에 칠해진 붉은색이 조금씩 엿보인다.<br>벽돌 사이로 겹겹이 쌓인 시간의 무게가 느껴지는 것 같은 장소…<br>이 현관을 기점 삼아 건물 안으로 들어가거나, 다른 시설물을 둘러보고 돌아올 수 있을 것 같다.</p>    
+    <p><span style="font-weight: bold;">[건물 입구]</span><br><br>거대한 저택의 현관 앞.<br>현관과 벽, 창문과 지붕에 이르기까지 모든 부분이 섬세하게 꾸며진 오래된 건물의 모습이 눈에 들어온다.<br>희게 쌓인 눈 사이로 지붕에 칠해진 붉은색이 조금씩 엿보인다.<br>벽돌 사이로 겹겹이 쌓인 시간의 무게가 느껴지는 것 같은 장소…<br>이 현관을 기점 삼아 건물 안으로 들어가거나, 다른 시설물을 둘러보고 돌아올 수 있을 것 같다.</p>    
     <button onclick="goToWithSound('inside','zzapwalk_inside.wav')">건물 안으로 들어간다</button><br>
     <button onclick="goToWithSound('outside','zzapwalk_outside.wav')">건물 밖으로 나간다</button>
   </div>
@@ -783,21 +783,16 @@
 <!-- 천문대:전시관 --> 
 <div id="astro-exhibit" class="hidden">
 <p><span style="font-weight: bold;">[천문대]<br>[전시관]</span><br><br>우주와 관련된 흥미로운 사실들을 알 수 있는 전시관.<br>행성 모형이 천장에 걸려 있어 마치 박물관에 온 것 같은 느낌을 준다.<br>전시관을 둘러보다 보니 <span style="color: #DA0202;">수호성 테스트</span>라고 쓰인 작은 오락 기계와 <span style="color: #DA0202;">천체 엽서</span> 코너가 눈에 들어온다.</p>
-<button onclick="goTo('astro-postcards')">천체 엽서</button>
-<button onclick="goTo('star-test')">수호성 테스트</button><br>
+<button onclick="goTo('star-test')">수호성 테스트</button>
+<button onclick="goTo('astro-postcards')">천체 엽서</button><br>
 <button class="nav-button" onclick="goTo('astro')">나가기</button>
-</div>
-
-<!-- 천문대:전시관:천체 엽서 --> 
-<div id="astro-postcards" class="hidden">
-<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[천체 엽서]</span><br><br>우주와 별자리를 담은 엽서들이 진열되어 있다.<br>마음에 드는 엽서를 골라 기념으로 가져갈 수 있을 것 같다.</p>
-<button class="nav-button" onclick="goTo('astro-exhibit')">나가기</button>
 </div>
 
 <!-- 천문대:전시관:수호성 테스트 --> 
 <div id="star-test" class="hidden">
 <p><span style="font-weight: bold;">[천문대]/[전시관]<br>[수호성 테스트]</span><br><br>레트로한 디자인의 오락 기계.<br>화면에는 “당신을 이끌어 줄 별이 무엇인지 찾아보세요”라고 적혀 있다.<br>질문에 응답하는 방식인 듯한데… 한번 해 볼까?</p>
 <button id="start-star-test" onclick="goTodel('star-q1', 'start-star-test')">수호성 테스트를 해 본다</button>
+<button class="nav-button" onclick="goTo('astro-exhibit')">나가기</button>
 </div>
 
 <!-- 천문대:전시관:수호성 테스트 Q1 --> 
@@ -970,348 +965,6 @@
 <button class="nav-button" onclick="goTo('back-right')">나가기</button>
 </div>
   
-    <!-- 항구 --> 
-    <div id="port" class="hidden">
-    <p><span style="font-weight: bold;">[항구]</span><br><br>배를 정박시킬 수 있는 작은 항구. 이 섬이 바깥 세상과 연결되어 있음을 알려 주는 유일한 표식이다.<br>소금 냄새가 선명해짐과 동시에 갈매기 우는 소리가 들려온다.<br><br>
-    <span style="color: #737373;">'항구 안쪽으로 들어간다' 버튼 클릭 시 효과음이 재생됩니다.</span></p>
-    <button onclick="goToWithSoundNL('port1', 'zzapport.mp3')">항구 안쪽으로 들어간다</button><br>    
-    <button class="nav-button" onclick="goTo('outside')">나가기</button>
-  </div>
-  
-    <!-- 항구 : 1 --> 
-      <div id="port1" class="hidden">
-    <p><span style="font-weight: bold;">[항구]</span><br><br>작은 규모의 항구에는 이곳으로 올 때 탔던 <span style="color: #DA0202;">배</span>가 단단히 닻을 내린 채로 선착장에 머무르고 있다.<br>그 옆으로 이어지는 <span style="color: #DA0202;">백사장</span>에서는 제법 휴양지 분위기가 풍긴다.</p>
-    <button onclick="goTo('ship')">배</button>
-    <button onclick="goTo('sand')">백사장</button><br>
-    <button class="nav-button" onclick="goToWithoutzzapsea('port')">나가기</button>
-  </div>
-
-      <!-- 항구 : 배 --> 
-      <div id="ship" class="hidden">
-    <p><span style="font-weight: bold;">[항구]<br>[배]</span><br><br>
-      세계 각지에서 모인 초세계급들을 이곳으로 데려다 준 배. 작지만 섬세한 이 배 덕분에 바다 위를 가로지르는 여행은 무척 평온했다.<br>크게 <span style="color: #DA0202;">선실</span>과 <span style="color: #DA0202;">갑판</span>으로 나뉜 구조.</p>
-    <button onclick="goTo('cabin')">선실</button>
-    <button onclick="goTo('deck')">갑판</button><br>
-    <button class="nav-button" onclick="goTo('port1')">나가기</button>
-  </div>
-
-      <!-- 항구 : 배 : 선실 --> 
-      <div id="cabin" class="hidden">
-    <p><span style="font-weight: bold;">[항구]/[배]<br>[선실]</span><br><br>
-     선실 안의 공기는 따뜻하다. 감각을 집중하고 가만히 있으면 파도가 배를 조금씩 흔드는 것이 느껴지는 아늑한 공간이다.<br>여러모로 신경을 기울여 만든 공간임이 틀림없다.<br><br>이 배도 미래기관의 소유라고 했지. 그러고 보니 무인선이라고 했던가?</p>
-    <button class="nav-button" onclick="goTo('ship')">나가기</button>
-  </div>
-  
-        <!-- 항구 : 배 : 갑판 --> 
-      <div id="deck" class="hidden">
-    <p><span style="font-weight: bold;">[항구]/[배]<br>[갑판]</span><br><br>
-     갑판에 오르는 순간 시원한 바람이 온몸을 휘감는다.<br>배 위쪽에서 바라보자 섬 전체의 풍경이 한눈에 들여다보인다. 평평하게 잘 다듬어진 섬, 한가운데에 우뚝 선 흰 건물...<br><br>풍경을 바라보고 있자 갈매기 우는 소리가 바로 옆에서 들린다.<br>마침 '갈매기 먹이용' 이라고 쓰인 과자 통이 갑판 난간에 매달려 있긴 한데...</p>
-      <button id="galmaegi" onclick="goTodel('birdfeed', 'galmaegi')">갈매기 먹이 주기</button><br>
-      <button class="nav-button" onclick="goTo('ship')">나가기</button>
-  </div>
-
-    <!-- 항구 : 배 : 갑판 : 갈매기 먹이 주기 --> 
-    <div id="birdfeed" class="hidden">
-    <p><span style="font-weight: bold;">[항구]/[배]<br>[갑판]</span><br><br>
-    과자 통의 뚜껑을 들어올리는 순간, 눈치 빠른 갈매기들이 한꺼번에 울어 대며 몰려들기 시작한다!<br>귀엽다는 감상도 잠시, 잠깐만... 너무 맹렬하게 돌격해 오는 것 아닌가?!?!<br>순식간에 갈매기 떼에 포위당하고 말았다... 절체절명!</p>
-   <button id="gwakgwak" onclick="feedgalmaegi('gwakgwak')">먹이를 ... 준다!</button><br>
-   <button onclick="goTo('feed4')">포기하고 도망친다!</button>
-  </div>
-
-      <!-- 항구 : 배 : 갑판 : 갈매기 먹이 주기 1(정<=2) --> 
-    <div id="feed1" class="hidden">
-    <p><span style="font-weight: bold;">[항구]/[배]<br>[갑판]</span><br><br>
-    어떻게든 상황을 수습해야 해…! 과자 통을 열어보려 했지만, 갈매기들의 기백에 완전히 압도당하고 말았다…<br>기가 눌려서인지, 손이 제대로 움직이지 않는다.<br>갈매기들이 매섭게 달려들어 몸 이곳저곳을 쪼기 시작한다. 아야야…!<br><br>흉폭한 새들은 한참 동안 항의와 분노의 표시를 하다가 돌아갔다…<br>정신력으로 이길 각오가 없다면 함부로 과자 통을 열어서는 안 되는 거구나…</p>
-     <button class="nav-button" onclick="goTo('deck')">나가기</button>
-  </div>
-
-        <!-- 항구 : 배 : 갑판 : 갈매기 먹이 주기 2(정>=4) --> 
-    <div id="feed2" class="hidden">
-    <p><span style="font-weight: bold;">[항구]/[배]<br>[갑판]</span><br><br>
-   위협에도 아랑곳않고 과감히 과자 통을 열고는 갈매기들에게 강력한 시선을 보냈다!<br>갈매기들의 울음소리가 확 줄어들었다. 설마 기세 싸움에서 이긴 걸까?<br><br>얌전해진 새들은 과자를 잘 받아먹은 뒤 돌아가는가 싶더니… 어디선가 반짝 빛나는 코인 하나를 물고 돌아왔다.<br><br><span style="font-weight: bold;">1코인을 획득했다.</span></p>
-      <button class="nav-button" onclick="goTo('deck')">나가기</button>
-  </div>
-
-    <!-- 항구 : 배 : 갑판 : 갈매기 먹이 주기 3(정=3) --> 
-    <div id="feed3" class="hidden">
-    <p><span style="font-weight: bold;">[항구]/[배]<br>[갑판]</span><br><br>
-   과자 통에 손을 얹은 채로 한동안 갈매기들과 대치했다.<br><br>…<br>…<br><br>긴장감을 유지하며 하나씩 과자를 꺼내자, 갈매기들은 만족스럽게 과자를 먹고 바다 저편으로 날아갔다…<br>갈매기 먹이 주기는 생각보다 각오가 필요한 일이었다. </p>
-      <button class="nav-button" onclick="goTo('deck')">나가기</button>
-  </div>
-
-      <!-- 항구 : 배 : 갑판 : 갈매기 먹이 주기 4(도망) --> 
-    <div id="feed4" class="hidden">
-    <p><span style="font-weight: bold;">[항구]/[배]<br>[갑판]</span><br><br>
-    제발 공격하지 마…!!<br>과자 통이고 뭐고, 허겁지겁 그 자리에서 벗어났다. 다행히 쫓아오지는 않을 생각인가 보다…<br>갈매기는 생각보다 무서운 존재라는 사실을 배웠다. 휴…</span></p>
-      <button class="nav-button" onclick="goTo('deck')">나가기</button>
-   </div>
-
-  
-        <!-- 항구 : 백사장 --> 
-      <div id="sand" class="hidden">
-    <p><span style="font-weight: bold;">[항구]<br>[백사장]</span><br><br>
-    끝없는 바다와 모래사장이 시야를 채운다.<br>너울거리는 파도가 흰 모래에 섞여 부서지고, 열기를 싣은 바람이 피부를 간질인다.<br>기분 좋은 날씨를 만끽할 수 있는 백사장.<br>육지와 가까운 곳에 <span style="color: #DA0202;">망원경</span>이 몇 개 설치되어 있다.</p>
-    <button id="mangwongyeong" onclick="goTodel('sand1', 'mangwongyeong')">망원경을 사용한다</button><br>
-    <button class="nav-button" onclick="goTo('port1')">나가기</button>
-  </div>
-
-          <!-- 항구 : 백사장:망원경 --> 
-      <div id="sand1" class="hidden">
-    <p><span style="font-weight: bold;">[항구]<br>[백사장]</span><br><br>
-    이 망원경은 바닷새들을 관찰하는 용도로 만들어진 것 같다. 조류 도감에서 발췌한 페이지들이 코팅된 채 망원경에 걸려 있다.<br>그럼 어디 한 번 탐조를 시작해 볼까...</p>
-   <button id="gwak" onclick="watchbird('gwak')">탐조를 시작한다</button><br>
-  </div>
-
-              <!-- 항구 : 백사장:망원경2 (실패) --> 
-      <div id="sand2" class="hidden">
-    <p><span style="font-weight: bold;">[항구]<br>[백사장]</span><br><br>
-    망원경에 얼굴을 가져다 댄 채로 한참 동안 기다렸지만 출렁거리는 파도만이 보일 뿐이었다…<br>아니, 방금까지만 해도 새들이 많았던 것 같은데...<br>스스로의 관찰력을 원망할 수밖에. 탐조는 장렬히 실패했다...</p>
-    <button class="nav-button" onclick="goTo('sand')">나가기</button>
-  </div>
-
-            <!-- 항구 : 백사장:망원경3 (성공) --> 
-      <div id="sand3" class="hidden">
-    <p><span style="font-weight: bold;">[항구]<br>[백사장]</span><br><br>
-    잠시 망원경을 들여다보고 있으면... 갈색 깃털에, 검은 부리를 가진 새가 비행하는 모습이 눈에 들어온다.<br>이 새 이름은 뭐지? '넓적부리도요'...?<br>아무래도 희귀한 보호종을 관찰한 것 같다! 탐조는 대성공이다.</p>
-    <button class="nav-button" onclick="goTo('sand')">나가기</button>
-  </div>
-
-              <!-- 항구 : 백사장:망원경4 (그냥그럼) --> 
-      <div id="sand4" class="hidden">
-    <p><span style="font-weight: bold;">[항구]<br>[백사장]</span><br><br>
-    잠시 망원경을 들여다보고 있으면... 끼룩끼룩, 갈매기들의 모습이 보인다.<br>확대해서 보니 뭔가 유달리 생생한 것 같기도 하고...<br>희귀한 새를 찾은 것은 아니지만, 그럭저럭 나쁘지 않은 탐조였을지도.</p>
-    <button class="nav-button" onclick="goTo('sand')">나가기</button>
-  </div>
-  
-
-  
-    <!-- 메모리얼 파크 --> 
-    <div id="memorial" class="hidden">
-    <p><span style="font-weight: bold;">[메모리얼 파크 입구]</span><br><br>흰 울타리로 둘러싸여 구획지어진 공간이 바다와 접하고 있다.<br>조금은 엄숙한 기분이 들지도...<br><br>
-    <span style="color: #737373;">'메모리얼 파크에 입장한다' 버튼 클릭 시 효과음이 재생됩니다.</span></p>
-    <button onclick="goToWithSoundNL('memorial1', 'zzapsea.mp3')">메모리얼 파크에 입장한다</button><br>
-    <button class="nav-button" onclick="goTo('outside')">나가기</button>
-  </div>
-
-      <!-- 메모리얼 파크:1 --> 
-    <div id="memorial1" class="hidden">
-    <p><span style="font-weight: bold;">[메모리얼 파크]</span><br><br>짧게 깎인 잔디 위로 새하얀 비석이 햇빛을 반사하며 눈길을 끈다.<br>이곳은 세상을 떠난 초세계급을 기리는 메모리얼 파크. 묻힌 사람은 아직 하나뿐이다.<br>규칙적으로 들려오는 파도 소리가 장송곡처럼 잔잔히 흐른다.<br>메모리얼 파크를 가로지르는 길은 꽃이 만발한 <span style="color: #DA0202;">화원</span>으로 이어진다.</p>
-    <button onclick="goTo('memorial-lorem')">로렘의 묘비</button>
-    <button onclick="goTo('garden')">화원</button><br>
-    <button class="nav-button" onclick="goToWithoutzzapsea('memorial')">나가기</button>
-  </div>
-
-      <!-- !!메모리얼 파크:화원 --> 
-    <div id="garden" class="hidden">
-    <p><span style="font-weight: bold;">[메모리얼 파크]<br>[화원]</span><br><br>오색의 꽃이 화려하게 피어난 화원. 장미 덤불이 시야를 가릴 정도의 높이로 다듬어져 있어 마치 미로를 연상케 한다.<br>한켠에는 <span style="color: #DA0202;">헌화용 꽃</span>을 자유롭게 가져갈 수 있는 공간이 있다. 하나 골라 보는 것도 좋겠지...<br>화원 안쪽에는 공중전화 박스를 닮은 작은 <span style="color: #DA0202;">부스</span>가 설치되어 있다.</p>
-    <button id="flowerpick" onclick="goTodel('gardenflower', 'flowerpick')">헌화용 꽃을 고른다</button>
-    <button onclick="goTo('fltest0')">부스</button><br>
-    <button class="nav-button" onclick="goTo('memorial1')">나가기</button>
-  </div>
-
-      <!-- !!메모리얼 파크:부스0 --> 
-    <div id="fltest0" class="hidden">
-    <p><span style="font-weight: bold;">[메모리얼 파크]/[화원]<br>[부스]</span><br><br>부스 안쪽으로 들어가 보면, 공중전화를 닮은 전화기가 놓여 있다. 정말 공중전화 박스였던 걸까?<br>하지만 전화기는 무척 구식이고, 숫자 버튼도 눌리지 않는다.<br>전화기 아래에 작게 안내문이 쓰여 있다.<br><br><em>'당신에게 맞는 꽃을 추천해 드립니다. 수화기를 들어 질문에 응답해 주세요.'</em></p>
-    <button id="flt" onclick="goTodel('fltest1', 'flt')">수화기를 든다</button><br>
-    <button class="nav-button" onclick="goTo('garden')">나가기</button>
-  </div>
-
-      <!-- !!메모리얼 파크:부스1 --> 
-    <div id="fltest1" class="hidden">
-    <p><span style="font-weight: bold;">[메모리얼 파크]/[화원]<br>[부스]</span><br><br>수화기 저편에서 목소리가 들려온다. 질문에 답하면 되는 것 같은데...<br><br><em>"취향을 모르는 상대에게 선물을 줄 때에는, 내가 받는다면 기쁠 만한 것을 선물하나요?<br>아니면 호불호가 갈리지 않아 누구나 좋아할 만한 것을 선물하나요?"</em></p>
-    <button onclick="goTo('fltest2')">내가 받는다면 기쁠 만한 것</button><br>
-    <button onclick="goTo('fltest3')">호불호 없이 누구나 좋아할 만한 것</button><br>
-  </div>
-
-      <!-- !!메모리얼 파크:부스2 --> 
-    <div id="fltest2" class="hidden">
-    <p><span style="font-weight: bold;">[메모리얼 파크]/[화원]<br>[부스]</span><br><br><em>"어떻게 해도 꺾을 수 없는 상대를 만난다면, 좋은 라이벌을 만나 기쁘다는 생각이 드나요?<br>아니면 솔직히 조금은 무력감을 느끼나요?"</em></p>
-    <button onclick="goTo('fltest4')">기쁘다는 생각이 들 것 같다</button><br>
-    <button onclick="goTo('fltest5')">조금은 무력감이 들 것 같다</button><br>
-  </div>
-
-        <!-- !!메모리얼 파크:부스3 --> 
-    <div id="fltest3" class="hidden">
-    <p><span style="font-weight: bold;">[메모리얼 파크]/[화원]<br>[부스]</span><br><br><em>"새로 만나는 사람을 상대로는 먼저 자기소개를 하는 편인가요?<br>아니면 상대가 자기소개를 할 때까지 기다리나요?"</em></p>
-    <button onclick="goTo('fltest4')">먼저 자기소개를 한다</button><br>
-    <button onclick="goTo('fltest5')">상대가 자기소개를 할 때까지 기다린다</button><br>
-  </div>
-
-        <!-- !!메모리얼 파크:부스4 --> 
-    <div id="fltest4" class="hidden">
-    <p><span style="font-weight: bold;">[메모리얼 파크]/[화원]<br>[부스]</span><br><br><em>"행운이 당신의 편에 있다고 믿나요?"</em></p>
-    <button onclick="goTo('fltest6')">그렇다</button><br>
-    <button onclick="goTo('fltest7')">아니다</button><br>
-  </div>
-  
-        <!-- !!메모리얼 파크:부스5 --> 
-    <div id="fltest5" class="hidden">
-    <p><span style="font-weight: bold;">[메모리얼 파크]/[화원]<br>[부스]</span><br><br><em>"이름도, 얼굴도 모르는 상대와 사랑에 빠질 수 있다고 생각하나요?"</em></p>
-    <button onclick="goTo('fltest7')">그렇다</button><br>
-    <button onclick="goTo('fltest8')">아니다</button><br>
-  </div>
-
-        <!-- !!메모리얼 파크:부스6 --> 
-    <div id="fltest6" class="hidden">
-    <p><span style="font-weight: bold;">[메모리얼 파크]/[화원]<br>[부스]</span><br><br>목소리가 끊기더니, 전화기 아래쪽에서 종이 한 장이 팔랑 떨어졌다. 꽃이 압화된 엽서 한 장이다.<br><br><em>'열정과 의지를 갖춘 당신에게 어울리는 꽃, 아데니움.<br>꽃말은 '무모한 사랑, 열정'.<br>과감한 결단이 필요할 때 이 꽃이 행운의 증표가 되어 줄 것입니다.'</em><br>...라는 글이 새겨져 있다.</p>
-    <button class="nav-button" onclick="goTo('garden')">나가기</button>
-  </div>
-
-          <!-- !!메모리얼 파크:부스7 --> 
-    <div id="fltest7" class="hidden">
-    <p><span style="font-weight: bold;">[메모리얼 파크]/[화원]<br>[부스]</span><br><br>목소리가 끊기더니, 전화기 아래쪽에서 종이 한 장이 팔랑 떨어졌다. 꽃이 압화된 엽서 한 장이다.<br><br><em>'성장의 여지와 잠재력을 품은 당신에게 어울리는 꽃, 능소화.<br>꽃말은 '기다림, 명예, 영광, 그리움'.<br>앞으로 한 발을 내딛고자 할 때 이 꽃이 행운의 증표가 되어 줄 것입니다.'</em><br>...라는 글이 새겨져 있다.</p>
-    <button class="nav-button" onclick="goTo('garden')">나가기</button>
-  </div>
-
-          <!-- !!메모리얼 파크:부스8 --> 
-    <div id="fltest8" class="hidden">
-    <p><span style="font-weight: bold;">[메모리얼 파크]/[화원]<br>[부스]</span><br><br>목소리가 끊기더니, 전화기 아래쪽에서 종이 한 장이 팔랑 떨어졌다. 꽃이 압화된 엽서 한 장이다.<br><br><em>'오묘한 매력을 가지고 있는 당신에게 어울리는 꽃, 거베라.<br>꽃말은 '풀 수 없는 수수께끼, 신비'.<br>진정한 자신을 내보이고 싶을 때 이 꽃이 행운의 증표가 되어 줄 것입니다.'</em><br>...라는 글이 새겨져 있다.</p>
-    <button class="nav-button" onclick="goTo('garden')">나가기</button>
-  </div>
-
-          <!-- !!메모리얼 파크:부스9 --> 
-    <div id="fltest9" class="hidden">
-    <p><span style="font-weight: bold;">[메모리얼 파크]/[화원]<br>[부스]</span><br><br>목소리가 끊기더니, 전화기 아래쪽에서 종이 한 장이 팔랑 떨어졌다. 꽃이 압화된 엽서 한 장이다.<br><br><em>'신중하고 섬세한 당신에게 어울리는 꽃, 라벤더.<br>꽃말은 '침묵, 행복이 다시 온다'.<br>스스로에게 믿음이 필요할 때 이 꽃이 행운의 증표가 되어 줄 것입니다.'</em><br>...라는 글이 새겨져 있다.</p>
-   <button class="nav-button" onclick="goTo('garden')">나가기</button>
-  </div>
-  
-      <!-- !!메모리얼 파크:화원:꽃 --> 
-    <div id="gardenflower" class="hidden">
-    <p><span style="font-weight: bold;">[화원]</span><br><br>마음에 드는 꽃을 고르자.</p>
-    <button onclick="goTo('flowerobtain')">수국</button><br>
-    <button onclick="goTo('flowerobtain')">장미</button><br>
-    <button onclick="goTo('flowerobtain')">국화</button><br>
-  </div>
-
-      <!-- !!메모리얼 파크:화원:꽃 --> 
-    <div id="flowerobtain" class="hidden">
-    <p><span style="font-weight: bold;">[화원]</span><br><br>정성을 들여 꽃을 골랐다. 이 정도면 괜찮으려나...</p>
-    <button class="nav-button" onclick="goTo('garden')">나가기</button>
-  </div>
-
-      <!-- !!메모리얼 파크:로렘의 묘비 --> 
-    <div id="memorial-lorem" class="hidden">
-    <p><span style="font-weight: bold;">[메모리얼 파크]<br>[로렘의 묘비]</span><br><br>1985.06.09-2025.XX.XX</p>
-    <button id="flowerbtn" onclick="giveflower('flowerbtn')">헌화한다</button><br>
-    <button class="nav-button" onclick="goTo('memorial1')">나가기</button>
-  </div>
-
-      <!-- !!메모리얼 파크:로렘의 묘비:헌화 --> 
-    <div id="flowerpage" class="hidden">
-    <p><span style="font-weight: bold;">[메모리얼 파크]<br>[로렘의 묘비]</span><br><br>묘비 앞에 꽃을 가지런히 올려놓았다. 바람에 꽃잎이 살짝 흔들린다.<br>잠시 눈을 감았다 뜨니... 원래 여기 코인이 놓여 있었던가?<br><span style="font-weight: bold;">1코인을 획득했다.</span></p>
-    <button class="nav-button" onclick="goTo('memorial1')">나가기</button>
-  </div>
-
-      <!-- 산책로 --> 
-    <div id="street" class="hidden">
-    <p><span style="font-weight: bold;">[산책로]</span><br><br>섬 뒤쪽을 돌아볼 수 있는 해안산책로. 왕복 30분 정도 소요된다는 안내가 적혀 있다.<br>산책로 입구에는 <span style="color: #DA0202;">자전거 대여소</span>와 <span style="color: #DA0202;">작은 벤치</span>가 보인다.</p>
-    <button onclick="goTo('street1')">걸어서 산책하기</button><br>
-    <button onclick="goTo('street2')">자전거 대여소</button>
-    <button onclick="goTo('bench')">작은 벤치</button><br>
-    <button class="nav-button" onclick="goTo('outside')">나가기</button>
-  </div>
-
-    <div id="street1" class="hidden">
-    <p><span style="font-weight: bold;">[산책로]</span><br><br>천천히 걸어서 산책하기로 했다.</p>
-  <button onclick="goTo('street2-2')">계속 걷는다</button>
-  </div>
-  
-      <!-- 산책로-작은 벤치 --> 
-    <div id="bench" class="hidden">
-    <p><span style="font-weight: bold;">[산책로]<br>[작은 벤치]</span><br><br>바다를 향하는 쪽으로 놓인 벤치. 앉아서 쉬기에 딱 좋은 장소다.<br>
-    수평선 끝까지 푸른색이 뻗어나간다. 시야를 가리는 것은 아무것도 없다.<br>
-    이렇게 육지와 동떨어진 곳에 미래기관의 시설이 위치하고 있을 줄은 아무도 몰랐겠지...</p>
-    <button class="nav-button" onclick="goTo('street')">나가기</button>
-  </div>
-
-      <!-- 산책로2:자전거 대여소 --> 
-    <div id="street2" class="hidden">
-    <p><span style="font-weight: bold;">[산책로]<br>[자전거 대여소]</span><br><br>바닷바람과 속도를 즐기고 싶은 사람들을 위한 자전거 대여소.<br>다양한 종류의 자전거가 마련되어 있다.<br>2인승 자전거, 전기 자전거… 외바퀴자전거까지?<br><br>이용료는 무료지만, 한 사용자당 1일 1회 사용 제한이 있는 모양이다.</p>
-    <button id="bikerental" onclick="goTodel('street2-1', 'bikerental')">자전거를 대여한다</button><br>
-    <button class="nav-button" onclick="goTo('street')">나가기</button>
-  </div>
-
-    <!-- 산책로:2-1 (자전거 대여) --> 
-  <div id="street2-1" class="hidden"> <p><span style="font-weight: bold;">[산책로]<br>[자전거 대여소]</span><br><br>어떤 자전거를 빌릴까?</p> 
-  <button onclick="goTo('street2-1-1')">평범한 자전거</button>
-  <button onclick="goTo('street2-1-1')">전기 자전거</button>
-  <button onclick="goTo('street2-1-2')">외바퀴 자전거</button>
-  </div>
-
-  <!-- 산책로:2-1-1 (일반 자전거) --> 
-  <div id="street2-1-1" class="hidden"> 
-  <p><span style="font-weight: bold;">[산책로]</span><br><br>빌린 자전거를 타고 달리자 딱 기분 좋은 바람이 불어온다. 상쾌한 느낌이다.<br>여기 있는 동안 기분 전환을 하고 싶다면 가끔 이렇게 달려보는 것도 좋겠지…</p>
-  <button onclick="goTo('street2-2')">계속 달린다</button>
-  </div>
-
-  <!-- 산책로:2-1-2 (외바퀴 자전거) --> 
-  <div id="street2-1-2" class="hidden"> 
-  <p><span style="font-weight: bold;">[산책로]</span><br><br>기세 좋게 외바퀴 자전거를 고른 것은 좋았지만... 중심 잡기가 쉽지 않다!<br>몇 번 아슬아슬하게 넘어질 뻔한 뒤에야 익숙해졌다. 이거, 꽤 운동이 될 것 같은데...<br><br>적응하고 나니 뺨에 닿는 바람이 제법 상쾌하게 느껴진다.</p>
-  <button onclick="goTo('street2-2')">계속 달린다</button>
-  </div>
-  
-  <!-- 산책로:2-2 소원의 호수 입구 --> 
-  <div id="street2-2" class="hidden"> 
-  <p><span style="font-weight: bold;">[산책로]</span><br><br>어느새 산책로의 끝이다. 눈앞에 보이는 것은 작은 호수인데… 자세히 보니 <span style="color: #DA0202;">소원의 호수</span>라고 적힌 팻말이 꽂혀 있다.</p>
-  <button onclick="goTo('street3')">소원의 호수</button><br>
-  <button class="nav-button" onclick="goTo('street')">이만 돌아간다</button>
-  </div>
-
-   <!-- 산책로: 3 소원의 호수 --> 
-  <div id="street3" class="hidden"> 
-  <p><span style="font-weight: bold;">[산책로]<br>[소원의 호수]</span><br><br>'간절히 바라는 마음은 형태를 가지게 된다는 말이 있습니다.<br>원하는 것을 소리내서 말하면, 호수에 걸린 마법이 당신의 소원을 이루어 줄지도...'</p>
-  <button id="makeawish" onclick="goTodel('pond', 'makeawish')">소원을 빈다</button><br>
-  <button class="nav-button" onclick="goTo('street2-2')">나가기</button>
-  </div>
-
-  <!-- 소원 빌기 --> 
-  <div id="pond" class="hidden"> 
-  <p><span style="font-weight: bold;">[산책로]<br>[소원의 호수]</span><br><br>어떤 소원을 빌까?</p>
-  <button onclick="goTo('pond-money')">부자가 되고 싶다</button><br>
-  <button onclick="goTo('pond-friend')">인기인이 되고 싶다</button><br>
-  <button onclick="goTo('pond-nota')">공증인의 마음을 가지고 싶다</button><br>
-  </div>
-
-  <!-- 소원 빌기 --> 
-  <div id="pond-money" class="hidden"> 
-  <p><span style="font-weight: bold;">[산책로]<br>[소원의 호수]</span><br><br>"부자가 되고 싶다!"<br>소원을 빌었다...<br><br>어라? 아무것도 없던 하늘에서 갑자기 코인 두 개가 떨어졌다.<br>이 호수, 정말 효험이 있는 걸까...?<br><br><span style="font-weight: bold;">2코인을 획득했다.</span></p>
-  <button class="nav-button" onclick="goTo('street3')">나가기</button>
-  </div>
-
-  <div id="pond-friend" class="hidden"> 
-  <p><span style="font-weight: bold;">[산책로]<br>[소원의 호수]</span><br><br>"인기인이 되고 싶다!"<br>소원을 빌었다...<br><br>어라? 아무것도 없던 하늘에서 갑자기 종이 한 장이 떨어졌다. ...'소원권'?<br><br><span style="font-weight: bold;"> ‘소원권’ 을 획득했다. 선물할 시 상대의 호감도 +2. </span></p>
-  <button class="nav-button" onclick="goTo('street3')">나가기</button>
-  </div>
-
-  <!-- 공증인 공략 -->
-  <div id="pond-nota" class="hidden"> 
-  <p><span style="font-weight: bold;">[산책로]<br>[소원의 호수]</span><br><br>"공증인의 마음을 가지고 싶다!"<br>소원을 빌었다...<br><br><em>"... ... 다른 소원은 없으신지요?"</em><br><br>당황한 기색이 역력한 공증인의 목소리가 들려온다. 듣고 있었던 건가...?</p>
-  <button class="nav-button" onclick="goTo('pond1')">다시 소원 빌기</button>
-  </div>
-  
-  <div id="pond1" class="hidden"> 
-  <p><span style="font-weight: bold;">[산책로]<br>[소원의 호수]</span><br><br>어떤 소원을 빌까?</p>
-  <button onclick="goTo('pond-money')">부자가 되고 싶다</button><br>
-  <button onclick="goTo('pond-friend')">인기인이 되고 싶다</button><br>
-  <button onclick="goTo('pond-nota1')">공증인의 마음을 가지고 싶다!!!</button><br>
-  </div>
-
-  <div id="pond-nota1" class="hidden"> 
-  <p><span style="font-weight: bold;">[산책로]<br>[소원의 호수]</span><br><br>"공증인의 마음을 가지고 싶다!!!"<br>다시 한 번 소원을 빌었다...<br><br><em>"호의는 감사하지만, 저는 어디까지나 공증인 역할을 하는 AI이기 때문에..."</em><br><br>공증인은 곤란한 듯하다.</p>
-  <button class="nav-button" onclick="goTo('pond2')">다시 소원 빌기</button>
-  </div>
-
-  <div id="pond2" class="hidden"> 
-  <p><span style="font-weight: bold;">[산책로]<br>[소원의 호수]</span><br><br>어떤 소원을 빌까?</p>
-  <button onclick="goTo('pond-money')">부자가 되고 싶다</button><br>
-  <button onclick="goTo('pond-friend')">인기인이 되고 싶다</button><br>
-  <button onclick="goTo('pond-nota2')">공증인의 마음을 가지고 싶다!!!!!!!!!!</button><br>
-  </div>
-
-  <div id="pond-nota2" class="hidden"> 
-  <p><span style="font-weight: bold;">[산책로]<br>[소원의 호수]</span><br><br>"공증인의 마음을 가지고 싶다!!!!!!!!!!"<br>끈질기게 소원을 빌었다...<br><br><em>"마음은 기쁘지만, 그건 들어 드릴 수 없는 소원이라서... 대신 이거라도..."</em><br><br>공증인의 헛기침 소리와 함께 허공에서 코인 2개가 떨어졌다.<br><br><span style="font-weight: bold;">2코인을 획득했다.</span></p>
-  <button class="nav-button" onclick="goTo('street3')">나가기</button>
-  </div>
     
 <!-- !!!!여기서부터 스크립트!!!! -->
   <script>
@@ -1671,10 +1324,6 @@ if (['flowerobtain', 'greenhouse-flower'].includes(page)) {
     currentUser.wishticket = true;
     updateCoinDisplay();
   }
-        if (['drawer1'].includes(page)) {
-    currentUser.bread = 1;
-    updateCoinDisplay();
-  }
           if (['fltest6'].includes(page)) {
     currentUser.post = "아데니움이";
     updateCoinDisplay();
@@ -1819,16 +1468,7 @@ function giveflower(buttonId, targetPage = 'flowerpage') {
     alert("꽃을 가지고 있지 않다. 어디서 구할 수 있을까...");
   }
 }
-    
-//★★★★★냉장고★★★★★
-function openfridge(buttonId) {
-  if (currentUser.STR >= 4) {
-    goTo('fridge1');
-  } else {
-    const result = document.getElementById('fridge-result');
-    result.innerText = "열심히 문을 당겨 봤지만... 꿈쩍도 하지 않는다. 힘이 부족해...!";
-  }
-}
+  
     
 //★★★★★벽난로★★★★★
 function makefire(buttonId) {
@@ -1841,37 +1481,22 @@ function makefire(buttonId) {
     alert("장작을 가지고 있지 않다. 둘러보면 찾을 수 있으려나?");
   }
 }
+
+//★★★★★조종석★★★★★
+function retryCockpitEntry() {
+  if (currentUser.LUC >= 3) {
+    if (!currentUser.backCockpitReward) {
+      currentUser.coin = (currentUser.coin || 0) + 1;
+      currentUser.backCockpitReward = true;
+      updateCoinDisplay();
+    }
+    goTo('back-cockpit2');
+  } else {
+    goTo('back-cockpit3');
+  }
+}
+
     
-//★★★★★토스트 굽기★★★★★
-function toasttime(buttonId) {
-  if (currentUser.LUC <= 2) {
-    goTo('overcook');
-  } else if (currentUser.LUC >= 4) {
-    goTo('perfect');
-  } else {
-    goTo('undercook');
-  }
-}
-//★★★★★갈매기 밥★★★★★
-function feedgalmaegi(buttonId) {
-  if (currentUser.POW <= 2) {
-    goTo('feed1');
-  } else if (currentUser.POW >= 4) {
-    goTo('feed2');
-  } else {
-    goTo('feed3');
-  }
-}
-//★★★★★탐조★★★★★
-function watchbird(buttonId) {
-  if (currentUser.OBS <= 2) {
-    goTo('sand2');
-  } else if (currentUser.OBS >= 4) {
-    goTo('sand3');
-  } else {
-    goTo('sand4');
-  }
-}
 //★★★★★퀴즈★★★★★
 function checkSecretCode() {
   const input = document.getElementById('secret-code-input').value;
