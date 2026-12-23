@@ -1591,7 +1591,21 @@ function checkSecretCode() {
     result.innerText = "공증인은 침묵하고 있다... 아무래도 이게 정답이 아닌 것 같다.";
   }
 }    
-
+//★★★★★금고★★★★★
+function checkGumgoCode() {
+  const input = document.getElementById('gumgo-code-input').value;
+  if (input === "7979") { // 원하는 정답
+    const codebox = document.getElementById('codebox');
+    if (codebox) {
+      codebox.style.display = 'none';
+      codebox.setAttribute('data-used', 'true');  // ✅ 한 번 사용했음을 표시
+    }
+    goTo('gumgo');
+  } else {
+    const result = document.getElementById('gumgo-code-result');
+    result.innerText = "금고는 열리지 않는다. 이 비밀번호가 아닌 모양이다.";
+  }
+}
 
 //★★★★★음료 디스펜서★★★★★
 // 음료 효과음 공통
