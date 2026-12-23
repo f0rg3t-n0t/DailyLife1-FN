@@ -390,15 +390,21 @@
 
   <!-- 내부 1층 --> 
   <div id="inside" class="hidden">
-    <p><span style="font-weight: bold;">[건물 1층]</span><br><br>원목으로 된 바닥이 아늑한 느낌을 주는 건물 1층.<br>정면에는 상당히 넓은 <span style="color: #DA0202;">로비</span>가 보이고, 로비 뒤편에는 뒤편에는 구식 <span style="color: #DA0202;">엘리베이터</span>가 배치되어 있다.<br>로비를 지나쳐 안쪽으로 들어가면 <span style="color: #DA0202;">레스토랑</span>과 <span style="color: #DA0202;">카페</span>, 그리고 <span style="color: #DA0202;">응접실</span>로 이어지는 듯하다.</p>
+    <p><span style="font-weight: bold;">[건물 1층]</span><br><br>원목으로 된 바닥이 아늑한 느낌을 주는 건물 1층.<br>정면에는 상당히 넓은 <span style="color: #DA0202;">로비</span>가 보이고, 로비 뒤편에는 뒤편에는 구식 <span style="color: #DA0202;">엘리베이터</span>가 배치되어 있다.<br>복도를 빙 두르듯 <span style="color: #DA0202;">내빈용 객실/span>이 마련된 것도 보인다.<br>로비를 지나쳐 안쪽으로 들어가면 <span style="color: #DA0202;">레스토랑</span>과 <span style="color: #DA0202;">카페</span>, 그리고 <span style="color: #DA0202;">응접실</span>로 이어지는 듯하다.</p>
     <button onclick="goTo('lobby')">로비</button>
-    <button onclick="goTo('elevator')">엘리베이터</button><br>
+    <button onclick="goTo('elevator')">엘리베이터</button>
+    <button onclick="goTo('elevator')">내빈용 객실</button><br>
     <button onclick="goTo('restaurant')">레스토랑</button>
     <button onclick="goTo('cafe')">카페</button><br>
     <button onclick="goTo('guestroom')">응접실</button><br>
     <button class="nav-button" onclick="goTo('starting-point')">건물 입구로 돌아가기</button>
   </div>
 
+  <!-- 내빈용 객실 --> 
+<div id="guest-suite" class="hidden">
+<p><span style="font-weight: bold;">[내빈용 객실]</span><br><br>이곳을 찾아온 초세계급들이 편하게 쉴 수 있도록 준비된 개인실이다.<br>침대, 책상, 옷장, 욕실, 화장실이 딸려 있다.<br>배치된 것이 전부 원목 가구여서인지, 마치 눈 오는 날의 산장에 들어온 기분이 든다.</p>
+<button class="nav-button" onclick="goTo('inside')">나가기</button>
+</div>
     <!-- 로비 --> 
     <div id="lobby" class="hidden">
     <p><span style="font-weight: bold;">[로비]</span><br><br>원목 인테리어와 조화를 이루는 널찍한 로비.<br> <span style="color: #DA0202;">소파</span>와 <span style="color: #DA0202;">벽난로</span>가 비치된 대기 공간으로, 스무 명 정도는 충분히 수용할 수 있을 정도로 넓어 보인다.</p>
