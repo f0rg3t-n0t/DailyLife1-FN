@@ -1,21 +1,101 @@
 function loadFinalReport() {
   document.body.innerHTML = '';
+  document.body.style.cssText = `
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #f5f5f5;
+    color: #333;
+    font-family: 'Noto Sans KR', sans-serif;
+  `;
 
   document.getElementById('final-report-style')?.remove();
 
   const style = document.createElement('style');
   style.id = 'final-report-style';
   style.textContent = `
-    .report-details {
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.45s ease;
+    #final-report {
+      box-sizing: border-box;
+      width: 90%;
+      max-width: 380px;
+      overflow: hidden;
+      background: #fafafa;
+      border: 1px solid #b5b5b5;
+      border-radius: 12px;
+      box-shadow:
+        0 4px 8px rgba(0, 0, 0, .06),
+        0 16px 35px rgba(0, 0, 0, .15);
+      animation: loginFloat 1.5s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    .report-header {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 8px 14px;
+      background: #eaeaea;
+    }
+
+    .report-close {
+      position: relative;
+      display: block;
+      width: 24px;
+      height: 24px;
+      background: #DA0202;
+      border-radius: 5px;
+    }
+
+    .report-close::before,
+    .report-close::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 14px;
+      height: 2.8px;
+      background: white;
+      border-radius: 1px;
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    .report-close::after {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+
+    .report-divider {
+      height: 1px;
+      background: #ccc;
+    }
+
+    .report-content {
+      padding: 26px 23px 28px;
+      color: #333;
+      font-size: 13px;
+      line-height: 1.8;
+      text-align: left;
+    }
+
+    .report-status {
+      min-height: 24px;
+      margin: 0 0 3px;
+      color: #DA0202;
+      font-style: italic;
+    }
+
+    .report-saving {
+      min-height: 24px;
+      margin: 0 0 0;
+      color: #808080;
+      font-family: monospace;
+      font-style: italic;
     }
 
     .report-progress-track {
       height: 4px;
       overflow: hidden;
-      margin: 8px 0 22px;
+      margin: 8px 0 20px;
       background: #dedede;
       border-radius: 3px;
     }
@@ -25,23 +105,66 @@ function loadFinalReport() {
       height: 100%;
       background: #DA0202;
       border-radius: 3px;
-      transition: width 3.2s linear;
+      transition: width 3.2s ease-in-out;
     }
 
-    .report-data-divider {
-      height: 0;
-      margin: 8px 0 18px;
-      border: 0;
-      border-top: 1px solid #dedede;
+    .report-details {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.45s ease;
+    }
+
+    .report-section-label {
+      margin: 0 0 7px;
+      color: #DA0202;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: .7px;
+    }
+
+    .report-data-line {
+      margin: 0 0 7px;
+      color: #333;
+      font-family: monospace;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .report-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px 12px;
+      margin: 8px 0 12px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+
+    .report-stats span {
+      white-space: nowrap;
+    }
+
+    .report-coin {
+      margin: 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #dedede;
+      font-family: monospace;
+      font-size: 12px;
+    }
+
+    .report-findings {
+      display: grid;
+      gap: 7px;
+      margin: 16px 0 0;
+      text-align: left;
     }
 
     .report-finding {
       position: relative;
       min-height: 1.8em;
-      margin-bottom: 9px;
+      margin: 0;
       font-size: 0.95em;
-      text-align: left;
       font-style: italic;
+      text-align: left;
       white-space: pre-wrap;
     }
 
@@ -69,16 +192,34 @@ function loadFinalReport() {
       animation: blink-final 0.8s step-end infinite;
     }
 
+    .report-footer {
+      margin: 22px 0 0;
+      color: #888;
+      font-size: 11px;
+      text-align: right;
+    }
+
+    @keyframes loginFloat {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(3px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
     @keyframes blink-final {
       from, to { opacity: 1; }
       50% { opacity: 0; }
     }
 
-    @media (max-width: 740px) {
-      #final-report {
-        width: calc(100% - 32px);
-        margin: 32px auto !important;
-        padding: 1.5em !important;
+    @media (max-width: 420px) {
+      .report-content {
+        padding: 23px 18px 25px;
       }
     }
   `;
@@ -86,42 +227,30 @@ function loadFinalReport() {
 
   const div = document.createElement('div');
   div.id = 'final-report';
-  div.className = 'fade-in';
-  div.style = `
-    box-sizing: border-box;
-    width: calc(100% - 32px);
-    max-width: 700px;
-    margin: 100px auto;
-    background: white;
-    border: 3px solid #DA0202;
-    border-radius: 10px;
-    color: black;
-    padding: 2em;
-    font-family: 'Noto Sans KR', sans-serif;
-    line-height: 1.8;
-    text-align: left;
-    position: relative;
-  `;
+
+  const header = document.createElement('div');
+  header.className = 'report-header';
+
+  const closeMark = document.createElement('span');
+  closeMark.className = 'report-close';
+  closeMark.setAttribute('aria-hidden', 'true');
+  header.appendChild(closeMark);
+
+  const topDivider = document.createElement('div');
+  topDivider.className = 'report-divider';
 
   const content = document.createElement('div');
+  content.className = 'report-content';
 
   const status = document.createElement('p');
+  status.className = 'report-status';
   status.textContent =
     `초세계급 ${currentUser.class} 님이 조사를 완료하였습니다…`;
-  status.style = `
-    margin: 0 0 4px;
-    color: #DA0202;
-    font-style: italic;
-  `;
   content.appendChild(status);
 
   const saving = document.createElement('p');
+  saving.className = 'report-saving';
   saving.textContent = '조사 결과 저장 중…';
-  saving.style = `
-    margin: 0;
-    color: #DA0202;
-    font-style: italic;
-  `;
   content.appendChild(saving);
 
   const progressTrack = document.createElement('div');
@@ -136,35 +265,37 @@ function loadFinalReport() {
   const details = document.createElement('div');
   details.className = 'report-details';
 
-  function addDataLine(text, extraStyle = '') {
-    const line = document.createElement('p');
-    line.textContent = text;
-    line.style = `
-      margin: 0 0 7px;
-      color: black;
-      ${extraStyle}
-    `;
-    details.appendChild(line);
-  }
+  const sectionLabel = document.createElement('p');
+  sectionLabel.className = 'report-section-label';
+  sectionLabel.textContent = '[ USER DATA ]';
+  details.appendChild(sectionLabel);
 
-  addDataLine(
-    `User ID : ${currentUser.id}`,
-    `font-family: monospace;`
-  );
+  const userId = document.createElement('p');
+  userId.className = 'report-data-line';
+  userId.textContent = `User ID : ${currentUser.id}`;
+  details.appendChild(userId);
 
-  addDataLine(
-    `STR ${currentUser.STR}   INT ${currentUser.INT}   OBS ${currentUser.OBS}   POW ${currentUser.POW}   LUC ${currentUser.LUC}`,
-    `font-family: monospace;`
-  );
+  const stats = document.createElement('div');
+  stats.className = 'report-stats';
 
-  addDataLine(
-    `Coin : ${currentUser.coin}`,
-    `font-family: monospace; margin-bottom: 0;`
-  );
+  [
+    `STR ${currentUser.STR}`,
+    `INT ${currentUser.INT}`,
+    `OBS ${currentUser.OBS}`,
+    `POW ${currentUser.POW}`,
+    `LUC ${currentUser.LUC}`
+  ].forEach(value => {
+    const item = document.createElement('span');
+    item.textContent = value;
+    stats.appendChild(item);
+  });
 
-  const dataDivider = document.createElement('hr');
-  dataDivider.className = 'report-data-divider';
-  details.appendChild(dataDivider);
+  details.appendChild(stats);
+
+  const coin = document.createElement('p');
+  coin.className = 'report-coin';
+  coin.textContent = `Coin : ${currentUser.coin}`;
+  details.appendChild(coin);
 
   const findings = [];
 
@@ -205,29 +336,29 @@ function loadFinalReport() {
   }
 
   if (currentUser.gongmo && currentUser.gongmo.length > 0) {
-    findings.push(`"${currentUser.gongmo}"(으)로 랜덤 메뉴 공모전에 참여했다 …`);
+    findings.push(`"${currentUser.gongmo}"로 랜덤 메뉴 공모전에 참여했다 …`);
   }
+
+  const findingsContainer = document.createElement('div');
+  findingsContainer.className = 'report-findings';
 
   const findingElements = findings.map(() => {
     const line = document.createElement('div');
     line.className = 'report-finding';
-    details.appendChild(line);
+    findingsContainer.appendChild(line);
     return line;
   });
 
+  details.appendChild(findingsContainer);
+
   const footer = document.createElement('p');
+  footer.className = 'report-footer';
   footer.textContent =
     '본 페이지를 스크린샷하여 총괄계 DM으로 제출하면 조사 완료 처리됩니다.';
-  footer.style = `
-    margin: 22px 0 0;
-    color: #888;
-    font-size: 0.85em;
-    text-align: right;
-  `;
   details.appendChild(footer);
 
   content.appendChild(details);
-  div.appendChild(content);
+  div.append(header, topDivider, content);
   document.body.appendChild(div);
 
   function wait(ms) {
