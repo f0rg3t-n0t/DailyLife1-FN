@@ -28,10 +28,18 @@ function loadFinalReport() {
       transition: width 3.2s linear;
     }
 
+    .report-data-divider {
+      height: 0;
+      margin: 8px 0 18px;
+      border: 0;
+      border-top: 1px solid #dedede;
+    }
+
     .report-finding {
       position: relative;
       min-height: 1.8em;
       margin-bottom: 9px;
+      font-size: 0.95em;
       text-align: left;
       font-style: italic;
       white-space: pre-wrap;
@@ -151,8 +159,12 @@ function loadFinalReport() {
 
   addDataLine(
     `Coin : ${currentUser.coin}`,
-    `font-family: monospace; margin-bottom: 16px;`
+    `font-family: monospace; margin-bottom: 0;`
   );
+
+  const dataDivider = document.createElement('hr');
+  dataDivider.className = 'report-data-divider';
+  details.appendChild(dataDivider);
 
   const findings = [];
 
@@ -171,15 +183,19 @@ function loadFinalReport() {
   if (currentUser.notasad === true) {
     findings.push('공증인을 풀죽게 만들었다 …');
   }
+
   if (currentUser.notary5 === true) {
     findings.push('공증인이 낸 퀴즈를 맞혔다 …');
   }
+
   if (currentUser.hotmuffin === true) {
     findings.push('‘따끈따끈한 머핀’ 을 획득했다. 선물할 시 상대의 호감도에 +1 …');
   }
+
   if (currentUser.americano === true) {
     findings.push('‘5샷 아메리카노’ 을 획득했다. 선물할 시 상대의 호감도에 +2 또는 -2 (랜덤) …');
   }
+
   if (currentUser.post) {
     findings.push(`${currentUser.post} 앞으로의 길을 이끌어 줄 것 같다 …`);
   }
@@ -189,7 +205,7 @@ function loadFinalReport() {
   }
 
   if (currentUser.gongmo && currentUser.gongmo.length > 0) {
-    findings.push(`"${currentUser.gongmo}"로 랜덤 메뉴 공모전에 참여했다 …`);
+    findings.push(`"${currentUser.gongmo}"(으)로 랜덤 메뉴 공모전에 참여했다 …`);
   }
 
   const findingElements = findings.map(() => {
@@ -248,7 +264,8 @@ function loadFinalReport() {
 
         ghostNodes.forEach((ghostNode, index) => {
           const age = ghostNodes.length - index;
-          ghostNode.style.opacity = Math.max(0, (6 - age) / 6).toFixed(2);
+          ghostNode.style.opacity =
+            Math.max(0, (6 - age) / 6).toFixed(2);
         });
 
         await wait(45);
