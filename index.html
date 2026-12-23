@@ -859,6 +859,22 @@
 <button class="nav-button" onclick="goTo('astro-exhibit')">나가기</button>
 </div>
 
+ <!-- 천문대:전시관:천체 엽서 --> 
+<div id="astro-postcards" class="hidden">
+<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[천체 엽서]</span><br><br>우주의 풍경을 찍은 엽서 몇 장을 무료로 배포하고 있는 코너.<br>옆에는 작은 <span style="color: #DA0202;">우체통</span>도 있다.</p>
+<button onclick="goTo('astro-postbox')">우체통 확인하기</button><br>
+<button class="nav-button" onclick="goTo('astro-exhibit')">나가기</button>
+</div>
+
+<!-- 천문대:전시관:천체 엽서:우체통 --> 
+<div id="astro-postbox" class="hidden">
+<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[천체 엽서]/[우체통]</span><br><br>미래의 나에게 쓰는 편지, 라고 적혀 있다.<br>바라보고 있자 공증인의 목소리가 들려온다.<br><br><em>"먼 우주에서 도달하는 빛이 이미 사라진 별의 빛일지도 모른다는 사실은 잘 알려져 있지요. 우주의 관점에서 시간이란 참 부질없는 것일지도 모르겠습니다. 시간을 뛰어넘을 수 있다고 상상하며 미래의 나에게 짧은 편지를 부쳐 보는 것은 어떨까요? 한마디 정도로도 충분합니다."</em></p>
+<input type="text" id="future-letter-input" maxlength="100">
+<button id="future-letter-send" onclick="sendFutureLetter()">편지를 보낸다</button>
+<p id="future-letter-result"></p>
+<button class="nav-button" onclick="goTo('astro-postcards')">나가기</button>
+</div>
+
   
     <!-- 항구 --> 
     <div id="port" class="hidden">
@@ -1787,7 +1803,20 @@ function checkGumgoCode() {
     result.innerText = "금고는 열리지 않는다. 이 비밀번호가 아닌 모양이다.";
   }
 }
+//★★★★★편지지★★★★★
+function sendFutureLetter() {
+  const letter = document.getElementById('future-letter-input').value.trim();
+  const result = document.getElementById('future-letter-result');
 
+  if (!letter) {
+    result.innerText = '한마디를 적어 주세요.';
+    return;
+  }
+
+  currentUser.futureletter = letter;
+  result.innerText = '편지를 우체통에 넣었다';
+  document.getElementById('future-letter-send').style.display = 'none';
+}    
 //★★★★★음료 디스펜서★★★★★
 // 음료 효과음 공통
 let drinkAudio = new Audio("zzapdrink.mp3");
