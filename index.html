@@ -859,7 +859,7 @@
 <button class="nav-button" onclick="goTo('astro-exhibit')">나가기</button>
 </div>
 
- <!-- 천문대:전시관:천체 엽서 --> 
+<!-- 천문대:전시관:천체 엽서 --> 
 <div id="astro-postcards" class="hidden">
 <p><span style="font-weight: bold;">[천문대]/[전시관]<br>[천체 엽서]</span><br><br>우주의 풍경을 찍은 엽서 몇 장을 무료로 배포하고 있는 코너.<br>옆에는 작은 <span style="color: #DA0202;">우체통</span>도 있다.</p>
 <button onclick="goTo('astro-postbox')">우체통 확인하기</button><br>
@@ -875,6 +875,100 @@
 <button class="nav-button" onclick="goTo('astro-postcards')">나가기</button>
 </div>
 
+<!-- 저택 뒤편 --> 
+<div id="back" class="hidden">
+<p><span style="font-weight: bold;">[저택 뒤편]</span><br><br>잘 다듬어진 길이 저택 뒤쪽으로 이어진다.<br>낮은 벽돌 담에 감싸인 <span style="color: #DA0202;">묘지</span>가 자리하고 있다.<br>묘지에서 조금 떨어진 곳에는 숲으로 이어지는 <span style="color: #DA0202;">산책로</span>가 보인다.</p>
+<button onclick="goTo('back-cemetery')">묘지</button>
+<button onclick="goTo('back-trail')">산책로</button><br>
+<button class="nav-button" onclick="goTo('outside')">나가기</button>
+</div>
+
+<!-- 저택 뒤편:묘지 --> 
+<div id="back-cemetery" class="hidden">
+<p><span style="font-weight: bold;">[저택 뒤편]/[묘지]</span><br><br>허리 높이까지 오는 담으로 둘러싸인 공간. 묘비를 세울 수 있도록 되어 있다.<br>지금 있는 묘비는 딱 하나뿐이다.</p>
+<button onclick="goTo('del-grave')">델의 묘비</button><br>
+<button class="nav-button" onclick="goTo('back')">나가기</button>
+</div>
+
+<!-- 저택 뒤편:묘지:델의 묘비 --> 
+<div id="del-grave" class="hidden">
+<p><span style="font-weight: bold;">[저택 뒤편]/[묘지]<br>[델의 묘비]</span><br><br>19XX.04.04-2026.XX.XX</p>
+<button id="del-flower-button" onclick="giveflower('del-flower-button', 'del-grave-flower')">헌화한다</button><br>
+<button class="nav-button" onclick="goTo('back-cemetery')">나가기</button>
+</div>
+
+<!-- 저택 뒤편:묘지:헌화 --> 
+<div id="del-grave-flower" class="hidden">
+<p><span style="font-weight: bold;">[저택 뒤편]/[묘지]<br>[델의 묘비]</span><br><br>묘비 앞에 쌓인 눈을 쓸어내고, 그 자리에 온실에서 가져온 꽃을 올려놓았다.<br>잠시 눈을 감았다 뜨니... 원래 여기 코인이 놓여 있었던가?<br><br><span style="font-weight: bold;">1코인을 획득했다.</span></p>
+<button class="nav-button" onclick="goTo('back-cemetery')">나가기</button>
+</div>
+
+<!-- 저택 뒤편:산책로 --> 
+<div id="back-trail" class="hidden">
+<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]</span><br><br>숲으로 들어서면 높게 자라난 침엽수가 흰 눈을 떠받친 채 산책로 양편을 빼곡히 메우고 있다.<br>산책로에는 작은 푯말이 세워져 있는 듯한데…<br><br>왼쪽은 이곳으로 왔을 때 보았던 <span style="color: #DA0202;">역</span>로 이어지는 듯하다.<br><span style="color: #DA0202;">오른쪽 길</span>도 어딘가로는 이어지는 듯한데… 지금은 막혀 있다.</p>
+<button onclick="goTo('back-station')">역</button>
+<button onclick="goTo('back-right')">오른쪽 길</button><br>
+<button class="nav-button" onclick="goTo('back')">나가기</button>
+</div>
+
+<!-- 저택 뒤편:산책로:역 --> 
+<div id="back-station" class="hidden">
+<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[역]</span><br><br>산책로 왼쪽으로 걷다 보면 철로와 함께 작은 <span style="color: #DA0202;">역사</span>가 눈에 들어온다.<br>이곳에 도착했을 때 산악열차를 타고 이 역사에서 내렸었지…</p>
+<button onclick="goTo('back-station-inside')">역사 안으로 들어간다</button><br>
+<button class="nav-button" onclick="goTo('back-trail')">나가기</button>
+</div>
+
+<!-- 저택 뒤편:산책로:역사 내부 --> 
+<div id="back-station-inside" class="hidden">
+<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[역]</span><br><br>따뜻한 조명이 소규모 역사의 내부를 밝히고 있다.<br>역사 안에서는 우리가 타고 왔던 산악열차가 정차한 모습도 찾을 수 있다.<br>그러고 보니 참 편안한 여행이었지…<br><br>산악열차는 문이 열려 있는 듯하다.<br>열차 안의 공간을 한 번 더 둘러볼까? 아니면…</p>
+<button onclick="goTo('back-train-cabin')">객실 내부를 다시 한 번 둘러본다</button><br>
+<button onclick="goTo('back-cockpit1')">사람이 없는 사이를 틈타 몰래 조종석에 들어가 본다</button><br>
+<button class="nav-button" onclick="goTo('back-station')">나가기</button>
+</div>
+
+<!-- 저택 뒤편:산책로:역:객실 --> 
+<div id="back-train-cabin" class="hidden">
+<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[역]/[객실]</span><br><br>푹신한 의자와 작은 테이블로 구성된 산악열차의 객실.<br>이 산악열차는 가파른 경사를 오르는 데 특화되어 있다고 했었지…<br>열차 없이 함부로 산을 내려가면 위험할 것 같다는 생각이 든다.</p>
+<button class="nav-button" onclick="goTo('back-station-inside')">나가기</button>
+</div>
+
+<!-- 저택 뒤편:산책로:역:조종석 1 --> 
+<div id="back-cockpit1" class="hidden">
+<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[역]/[조종석]</span><br><br>평소에는 들어갈 수 없는 열차 조종석. 어떻게 생겼는지 보려면 지금이다!<br>조종석으로 들어가려고 문에 손을 댄 그 순간…<br><br><em>”죄송하지만 조종석은 출입 금지 구역입니다.”</em><br><br>머리 위에서 공증인의 목소리가 들린다. 아무래도 들켜 버린 모양이다…</p>
+<button id="retry-cockpit" onclick="if (currentUser.LUC >= 3) { currentUser.coin = (currentUser.coin || 0) + 1; updateCoinDisplay(); } goTodel(currentUser.LUC >= 3 ? 'back-cockpit2' : 'back-cockpit3', 'retry-cockpit')">공증인이 방심할 때까지 기다렸다가 다시 시도한다</button><br>
+<button onclick="goTo('back-cockpit4')">얌전히 포기한다</button>
+</div>
+
+<!-- 저택 뒤편:산책로:역:조종석 2 --> 
+<div id="back-cockpit2" class="hidden">
+<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[역]/[조종석]</span><br><br>때를 기다리다가… 민첩하게 조종실 안으로 뛰어들었다!<br>이번에는 공증인의 경고보다도 더 빨랐다.<br><br><em>”이런… 못 말리겠군요.”<br>”장치를 잘못 만지면 위험할 수 있으니 조금만 둘러보시고 나와 주시기 바랍니다.”</em><br><br>어쩔 수 없다는 듯한 목소리가 들린다.<br>둘러보다 보니, 조종석 스위치 근처에 반짝이는 것이 놓여 있다.<br><br><span style="font-weight: bold;">1코인을 획득했다.</span></p>
+<button class="nav-button" onclick="goTo('back-station-inside')">나가기</button>
+</div>
+
+<!-- 저택 뒤편:산책로:역:조종석 3 --> 
+<div id="back-cockpit3" class="hidden">
+<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[역]/[조종석]</span><br><br>때를 기다리다 민첩하게 조종실 안으로 뛰어들려 했지만…<br><br><em>”아쉽지만, 방금 말씀드렸다시피 출입 금지입니다.”</em><br><br>공증인에게 다시 한 번 제지당하고 말았다…<br>조종석은 다음 기회에 둘러보자.</p>
+<button class="nav-button" onclick="goTo('back-station-inside')">나가기</button>
+</div>
+
+<!-- 저택 뒤편:산책로:역:조종석 4 --> 
+<div id="back-cockpit4" class="hidden">
+<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[역]/[조종석]</span><br><br>포기하고 열차 밖으로 나왔다.<br>조종석 내부를 구경할 수 없었던 건 아쉽지만… 다음 기회에!</p>
+<button class="nav-button" onclick="goTo('back-station-inside')">나가기</button>
+</div>
+
+<!-- 저택 뒤편:산책로:오른쪽 길 --> 
+<div id="back-right" class="hidden">
+<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[오른쪽 길]</span><br><br>분명 어딘가로 이어지는 듯한데, 지금은 길이 막혀 있다.<br>대신 길 옆에 놓인 작은 보관함이 눈에 들어온다.<br>안에는 장작이 들어 있다.</p>
+<button id="firewood-pick" onclick="currentUser.fire = 1; goTodel('back-firewood-obtained', 'firewood-pick')">장작을 챙긴다</button><br>
+<button class="nav-button" onclick="goTo('back-trail')">나가기</button>
+</div>
+
+<!-- 저택 뒤편:산책로:장작 획득 --> 
+<div id="back-firewood-obtained" class="hidden">
+<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[오른쪽 길]</span><br><br>장작을 챙겼다.<br><span style="font-weight: bold;">장작 +1</span></p>
+<button class="nav-button" onclick="goTo('back-right')">나가기</button>
+</div>
   
     <!-- 항구 --> 
     <div id="port" class="hidden">
@@ -1710,16 +1804,22 @@ function goBack() {
 
 //여기서부터 특정 장소에서 사용하도록 되어 있는 함수!!!!
 //★★★★★헌화★★★★★
-function giveflower(buttonId) {
+function giveflower(buttonId, targetPage = 'flowerpage') {
   if (currentUser.key === 1) {
-    // 버튼 제거
     const btn = document.getElementById(buttonId);
-    if (btn) btn.remove();  // 단 한 번만 제거
-    goTo('flowerpage');
+    if (btn) btn.remove();
+
+    if (targetPage === 'del-grave-flower') {
+      currentUser.coin = (currentUser.coin || 0) + 1;
+      updateCoinDisplay();
+    }
+
+    goTo(targetPage);
   } else {
     alert("꽃을 가지고 있지 않다. 어디서 구할 수 있을까...");
   }
 }
+    
 //★★★★★냉장고★★★★★
 function openfridge(buttonId) {
   if (currentUser.STR >= 4) {
@@ -1816,7 +1916,7 @@ function sendFutureLetter() {
   currentUser.futureletter = letter;
   result.innerText = '편지를 우체통에 넣었다';
   document.getElementById('future-letter-send').style.display = 'none';
-}    
+}  
 //★★★★★음료 디스펜서★★★★★
 // 음료 효과음 공통
 let drinkAudio = new Audio("zzapdrink.mp3");
