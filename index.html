@@ -746,6 +746,120 @@
     <button class="nav-button" onclick="goTo('starting-point')">건물 입구로 돌아가기</button>
   </div>
 
+  <!-- 온실 --> 
+<div id="greenhouse" class="hidden">
+<p><span style="font-weight: bold;">[온실]</span><br><br>유리로 사방을 감싼 온실. 안으로 들어가자 따뜻한 공기가 온몸을 감싼다.<br>날씨는 추운 겨울이지만, 온실 안에는 각양각색의 꽃과 나무들이 조화를 이루며 자라나 있다.<br>가져가도 되는 <span style="color: #DA0202;">꽃</span> 몇 송이가 온실 한켠의 테이블 위에 놓여 있다.<br>안쪽에는 <span style="color: #DA0202;">창고</span>가 하나 보인다.</p>
+<button id="greenhouse-pick" onclick="goTodel('greenhouse-flower', 'greenhouse-pick')">꽃을 가져간다</button>
+<button onclick="goTo('greenhouse-storage')">창고를 살펴본다</button><br>
+<button class="nav-button" onclick="goTo('outside')">나가기</button>
+</div>
+
+<!-- 온실:꽃 --> 
+<div id="greenhouse-flower" class="hidden">
+<p><span style="font-weight: bold;">[온실]</span><br><br>꽃을 한 송이 가져갔다. 꽃향기가 코끝을 스친다.</p>
+<button class="nav-button" onclick="goTo('greenhouse')">나가기</button>
+</div>
+
+<!-- 온실:창고 --> 
+<div id="greenhouse-storage" class="hidden">
+<p><span style="font-weight: bold;">[온실]<br>[창고]</span><br><br>창고 안에는 온실 관리에 필요한 장비가 보관되어 있다.<br>흙과 비료, 삽, 정원가위 등등… 사용법을 모르는 장비는 함부로 손대지 않는 편이 좋을 것 같다.</p>
+<button class="nav-button" onclick="goTo('greenhouse')">나가기</button>
+</div>
+
+<!-- 천문대 --> 
+<div id="astro" class="hidden">
+<p><span style="font-weight: bold;">[천문대]</span><br><br>지붕 위에 광학 망원경을 탑재한 소형 천문대.<br>밤이 되면 망원경을 자유롭게 사용해 별을 관찰할 수 있을 것 같다.<br>천문대 안에서는 <span style="color: #DA0202;">기상 예측기</span>라고 적힌 장비와 소규모 <span style="color: #DA0202;">전시관</span>도 찾을 수 있다.</p>
+<button onclick="goTo('astro-weather')">기상 예측기</button>
+<button onclick="goTo('astro-exhibit')">전시관</button><br>
+<button class="nav-button" onclick="goTo('outside')">나가기</button>
+</div>
+
+<!-- 천문대:기상 예측기 --> 
+<div id="astro-weather" class="hidden">
+<p><span style="font-weight: bold;">[천문대]<br>[기상 예측기]</span><br><br>천문대의 시스템을 사용해 날씨를 예측하는 모양이다.<br>화면에 기상 관련 정보가 표시되어 있다.<br>현재 바깥 기온은 -3도. 당분간 계속해서 싸락눈이 내린다는 모양이다.</p>
+<button class="nav-button" onclick="goTo('astro')">나가기</button>
+</div>
+
+<!-- 천문대:전시관 --> 
+<div id="astro-exhibit" class="hidden">
+<p><span style="font-weight: bold;">[천문대]<br>[전시관]</span><br><br>우주와 관련된 흥미로운 사실들을 알 수 있는 전시관.<br>행성 모형이 천장에 걸려 있어 마치 박물관에 온 것 같은 느낌을 준다.<br>전시관을 둘러보다 보니 <span style="color: #DA0202;">수호성 테스트</span>라고 쓰인 작은 오락 기계와 <span style="color: #DA0202;">천체 엽서</span> 코너가 눈에 들어온다.</p>
+<button onclick="goTo('astro-postcards')">천체 엽서</button>
+<button onclick="goTo('star-test')">수호성 테스트</button><br>
+<button class="nav-button" onclick="goTo('astro')">나가기</button>
+</div>
+
+<!-- 천문대:전시관:천체 엽서 --> 
+<div id="astro-postcards" class="hidden">
+<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[천체 엽서]</span><br><br>우주와 별자리를 담은 엽서들이 진열되어 있다.<br>마음에 드는 엽서를 골라 기념으로 가져갈 수 있을 것 같다.</p>
+<button class="nav-button" onclick="goTo('astro-exhibit')">나가기</button>
+</div>
+
+<!-- 천문대:전시관:수호성 테스트 --> 
+<div id="star-test" class="hidden">
+<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[수호성 테스트]</span><br><br>레트로한 디자인의 오락 기계.<br>화면에는 “당신을 이끌어 줄 별이 무엇인지 찾아보세요”라고 적혀 있다.<br>질문에 응답하는 방식인 듯한데… 한번 해 볼까?</p>
+<button id="start-star-test" onclick="goTodel('star-q1', 'start-star-test')">수호성 테스트를 해 본다</button>
+</div>
+
+<!-- 천문대:전시관:수호성 테스트 Q1 --> 
+<div id="star-q1" class="hidden">
+<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[수호성 테스트]</span><br><br>나와 결이 비슷한 사람과 전혀 다른 사람, 둘 중 어느 쪽에 더 끌리나요?</p>
+<button onclick="goTo('star-q2')">비슷한 사람</button><br>
+<button onclick="goTo('star-q3')">다른 사람</button>
+</div>
+
+<!-- 천문대:전시관:수호성 테스트 Q2 --> 
+<div id="star-q2" class="hidden">
+<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[수호성 테스트]</span><br><br>작품을 볼 때, 어떤 엔딩이 더 기억에 남나요?</p>
+<button onclick="goTo('star-q5')">모두가 행복해진 엔딩</button><br>
+<button onclick="goTo('star-q4')">조금 슬프지만 여운이 남는 엔딩</button>
+</div>
+
+<!-- 천문대:전시관:수호성 테스트 Q3 --> 
+<div id="star-q3" class="hidden">
+<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[수호성 테스트]</span><br><br>일주일 동안 휴가를 받을 수 있다면 어떻게 보내는 것이 좋은가요?</p>
+<button onclick="goTo('star-q4')">새로운 경험을 많이 하며 보낸다</button><br>
+<button onclick="goTo('star-q5')">큰일 없이 조용히 시간을 보낸다</button>
+</div>
+
+<!-- 천문대:전시관:수호성 테스트 Q4 --> 
+<div id="star-q4" class="hidden">
+<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[수호성 테스트]</span><br><br>집을 찾아오는 손님에게 차를 대접한다면 어떤 것이 더 좋을까요?</p>
+<button onclick="goTo('star-saturn')">마음이 안정되는 따뜻한 차</button><br>
+<button onclick="goTo('star-mercury')">기분 전환이 되는 시원한 차</button>
+</div>
+
+<!-- 천문대:전시관:수호성 테스트 Q5 --> 
+<div id="star-q5" class="hidden">
+<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[수호성 테스트]</span><br><br>다음 중 어떤 생각을 더 많이 하나요?</p>
+<button onclick="goTo('star-mars')">‘말을 안 하면 어떻게 알아?’</button><br>
+<button onclick="goTo('star-venus')">‘이 정도는 말 안 해도 알겠지?’</button>
+</div>
+
+<!-- 천문대:전시관:수호성 테스트 결과:토성 --> 
+<div id="star-saturn" class="hidden">
+<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[수호성 테스트]</span><br><br>자신의 길을 끝까지 걸어가는 당신에게 어울리는 별, 토성.<br>토성은 인내와 끈기를 상징합니다.<br>스스로에게 확신이 필요한 순간, 당신의 별이 지나온 궤적을 밝혀 줄 것입니다.</p>
+<button class="nav-button" onclick="goTo('astro-exhibit')">나가기</button>
+</div>
+
+<!-- 천문대:전시관:수호성 테스트 결과:수성 --> 
+<div id="star-mercury" class="hidden">
+<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[수호성 테스트]</span><br><br>꿰뚫는 눈을 가진 당신에게 어울리는 별, 수성.<br>수성은 지성과 학습을 상징합니다.<br>흔들리지 않는 판단이 필요한 순간, 당신의 별이 앞길을 밝혀 줄 것입니다.</p>
+<button class="nav-button" onclick="goTo('astro-exhibit')">나가기</button>
+</div>
+
+<!-- 천문대:전시관:수호성 테스트 결과:금성 --> 
+<div id="star-venus" class="hidden">
+<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[수호성 테스트]</span><br><br>신비로운 비밀을 지닌 당신에게 어울리는 별, 금성.<br>금성은 사랑과 매력을 상징합니다.<br>스스로를 타인 앞에 드러내야 하는 순간, 당신의 별이 광채를 빌려줄 것입니다.</p>
+<button class="nav-button" onclick="goTo('astro-exhibit')">나가기</button>
+</div>
+
+<!-- 천문대:전시관:수호성 테스트 결과:화성 --> 
+<div id="star-mars" class="hidden">
+<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[수호성 테스트]</span><br><br>타오르는 불을 닮은 당신에게 어울리는 별, 화성.<br>화성은 추진력과 열정을 상징합니다.<br>타인의 믿음이 간절해지는 순간, 당신의 별이 당신을 지켜봐 줄 것입니다.</p>
+<button class="nav-button" onclick="goTo('astro-exhibit')">나가기</button>
+</div>
+
+  
     <!-- 항구 --> 
     <div id="port" class="hidden">
     <p><span style="font-weight: bold;">[항구]</span><br><br>배를 정박시킬 수 있는 작은 항구. 이 섬이 바깥 세상과 연결되어 있음을 알려 주는 유일한 표식이다.<br>소금 냄새가 선명해짐과 동시에 갈매기 우는 소리가 들려온다.<br><br>
@@ -1431,10 +1545,10 @@ function goTo(page) {
     currentUser.coin = (currentUser.coin || 0) + 2;
     updateCoinDisplay();
   }
-  if (['flowerobtain'].includes(page)) {
-    currentUser.key = 1;
-    updateCoinDisplay();
-  }
+if (['flowerobtain', 'greenhouse-flower'].includes(page)) {
+  currentUser.key = 1;
+  updateCoinDisplay();
+}
     if (['street2-1-2'].includes(page)) {
     currentUser.unicycle = true;
     updateCoinDisplay();
