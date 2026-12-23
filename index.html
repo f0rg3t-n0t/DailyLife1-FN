@@ -863,7 +863,7 @@
 
 <!-- 천문대:전시관:천체 엽서:우체통 --> 
 <div id="astro-postbox" class="hidden">
-<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[천체 엽서]/[우체통]</span><br><br>미래의 나에게 쓰는 편지, 라고 적혀 있다.<br>바라보고 있자 공증인의 목소리가 들려온다.<br><br><em>"먼 우주에서 도달하는 빛이 이미 사라진 별의 빛일지도 모른다는 사실은 잘 알려져 있지요. 우주의 관점에서 시간이란 참 부질없는 것일지도 모르겠습니다. 시간을 뛰어넘을 수 있다고 상상하며 미래의 나에게 짧은 편지를 부쳐 보는 것은 어떨까요? 한마디 정도로도 충분합니다."</em></p>
+<p><span style="font-weight: bold;">[천문대]/[전시관]<br>[천체 엽서]/[우체통]</span><br><br>미래의 나에게 쓰는 편지, 라고 적혀 있다.<br>바라보고 있자 공증인의 목소리가 들려온다.<br><br><em>"먼 우주에서 도달하는 빛이 이미 사라진 별의 빛일지도 모른다는 사실은 잘 알려져 있지요. 우주의 관점에서 시간이란 참 부질없는 것일지도 모르겠습니다.<br>시간을 뛰어넘을 수 있다고 상상하며 미래의 나에게 짧은 편지를 부쳐 보는 것은 어떨까요?<br>한마디 정도로도 충분합니다."</em></p>
 <input type="text" id="future-letter-input" maxlength="100">
 <button id="future-letter-send" onclick="sendFutureLetter()">편지를 보낸다</button>
 <p id="future-letter-result"></p>
@@ -900,7 +900,7 @@
 
 <!-- 저택 뒤편:산책로 --> 
 <div id="back-trail" class="hidden">
-<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]</span><br><br>숲으로 들어서면 높게 자라난 침엽수가 흰 눈을 떠받친 채 산책로 양편을 빼곡히 메우고 있다.<br>산책로에는 작은 푯말이 세워져 있는 듯한데…<br><br>왼쪽은 이곳으로 왔을 때 보았던 <span style="color: #DA0202;">역</span>로 이어지는 듯하다.<br><span style="color: #DA0202;">오른쪽 길</span>도 어딘가로는 이어지는 듯한데… 지금은 막혀 있다.</p>
+<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]</span><br><br>숲으로 들어서면 높게 자라난 침엽수가 흰 눈을 떠받친 채 산책로 양편을 빼곡히 메우고 있다.<br>왼쪽은 이곳으로 왔을 때 보았던 <span style="color: #DA0202;">역</span>으로 이어지는 듯하다.<br><span style="color: #DA0202;">오른쪽 길</span>도 어딘가로는 이어지는 듯한데… 지금은 막혀 있다.</p>
 <button onclick="goTo('back-station')">역</button>
 <button onclick="goTo('back-right')">오른쪽 길</button><br>
 <button class="nav-button" onclick="goTo('back')">나가기</button>
@@ -916,8 +916,8 @@
 <!-- 저택 뒤편:산책로:역사 내부 --> 
 <div id="back-station-inside" class="hidden">
 <p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[역]</span><br><br>따뜻한 조명이 소규모 역사의 내부를 밝히고 있다.<br>역사 안에서는 우리가 타고 왔던 산악열차가 정차한 모습도 찾을 수 있다.<br>그러고 보니 참 편안한 여행이었지…<br><br>산악열차는 문이 열려 있는 듯하다.<br>열차 안의 공간을 한 번 더 둘러볼까? 아니면…</p>
-<button onclick="goTo('back-train-cabin')">객실 내부를 다시 한 번 둘러본다</button><br>
-<button onclick="goTo('back-cockpit1')">사람이 없는 사이를 틈타 몰래 조종석에 들어가 본다</button><br>
+<button onclick="goTo('back-train-cabin')">객실 내부를 둘러본다</button><br>
+<button id="stt" onclick="goTodel('back-cockpit1', 'stt')">사람이 없는 사이를 틈타 몰래 조종석에 들어가 본다</button><br>
 <button class="nav-button" onclick="goTo('back-station')">나가기</button>
 </div>
 
@@ -961,7 +961,7 @@
 
 <!-- 저택 뒤편:산책로:장작 획득 --> 
 <div id="back-firewood-obtained" class="hidden">
-<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[오른쪽 길]</span><br><br>장작을 챙겼다.<br><span style="font-weight: bold;">장작 +1</span></p>
+<p><span style="font-weight: bold;">[저택 뒤편]/[산책로]<br>[오른쪽 길]</span><br><br>장작을 챙겼다.</p>
 <button class="nav-button" onclick="goTo('back-right')">나가기</button>
 </div>
   
