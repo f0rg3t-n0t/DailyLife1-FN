@@ -19,7 +19,7 @@ function loadFinalReport() {
     #final-report {
       box-sizing: border-box;
       width: 90%;
-      max-width: 380px;
+      max-width: 420px;
       overflow: hidden;
       background: #fafafa;
       border: 1px solid #b5b5b5;
