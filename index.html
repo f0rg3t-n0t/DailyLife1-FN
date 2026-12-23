@@ -460,9 +460,6 @@
     <button class="nav-button" onclick="goTo('lobby')">나가기</button>
  </div>
 
-  
-
-
 <!-- 응접실 --> 
 <div id="guestroom" class="hidden">
 <p><span style="font-weight: bold;">[응접실]</span><br><br>주위의 방해를 받지 않고 조용히 대화를 나눌 수 있는 응접실. 목제 <span style="color: #DA0202;">테이블</span>을 사이에 두고 <span style="color: #DA0202;">의자</span> 두 개가 놓여 있다.<br>방에는 큰 창문이 나 있어 바깥 풍경이 내다보인다. 눈이 끊임없이 내리는 중이다…</p>
@@ -506,7 +503,6 @@
 <button onclick="goTo('notary3-1')">공증인은 어떤 것을 좋아하는지 묻는다</button><br>
 <button onclick="goTo('notary3-2')">공증인의 목소리를 칭찬한다</button><br>
 <button onclick="goTo('notary3-3')">여기저기서 갑자기 말 걸지 말라고 핀잔을 준다</button><br>
-<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
 </div>
 
 <!-- 응접실:의자:공증인:호불호 --> 
@@ -538,6 +534,11 @@
 <button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
 </div>
 
+  <!-- 응접실:의자:공증인:퀴즈 정답 --> 
+<div id="notary5" class="hidden">
+<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br><em>"정답입니다. 이곳저곳 꼼꼼히 둘러보고 오신 모양이군요. 카페는 마음에 드셨나요?"</em><br><br>공증인은 즐거워하는 것 같다.<br><br><em>"약소하지만, 퀴즈를 맞히셨으니 경품을 드리겠습니다."</em><br><br>그 말과 함께 허공에서 코인 2개가 떨어졌다.<br><br><span style="font-weight: bold;">2코인을 획득했다.</span></p>
+<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
+</div>
   
 <!-- 응접실:테이블 --> 
 <div id="guestroom2" class="hidden">
@@ -551,9 +552,7 @@
 <div id="gumgolocked" class="hidden">
 <p><span style="font-weight: bold;">[응접실]/[테이블]<br>[금고]</span><br><br>비밀번호가 걸려 있는데... 풀 수는 없는 걸까?</p>
 <input type="text" id="gumgo-code-input">
-<div id="gumgocodebox">
-<button onclick="checkGumgoCode()">확인</button>
-</div>
+<button id="gumgo-confirm-button" onclick="checkGumgoCode()">확인</button>
 <p id="gumgo-code-result"></p>
 <button class="nav-button" onclick="goTo('guestroom2')">나가기</button>
 </div>
@@ -571,7 +570,7 @@
 <button onclick="goToWithSound('book1','zzapbook.mp3')">《저택 안내서》</button><br>
 <button onclick="goToWithSound('book2','zzapbook.mp3')">《궁금해요! 초세계급 A to Z》</button><br>
 <button onclick="goToWithSound('book3','zzapbook.mp3')">《미래기관 연감》</button><br>
-<button class="nav-button" onclick="goTo('waitingspace')">나가기</button>
+<button class="nav-button" onclick="goTo('guestroom2')">나가기</button>
 </div>
 
 <!-- 응접실:테이블:책1 --> 
@@ -641,7 +640,7 @@
 
 <!-- 레스토랑 1인용 테이블--> 
 <div id="solotable" class="hidden">
-<p><span style="font-weight: bold;">[레스토랑]/[1인용 테이블]</span><br><br>조용히 식사를 즐길 수 있는 1인용 테이블.<br>다른 좌석과 조금 떨어져 있어 조용할 것 같다.<br>테이블 위에는... 어라, 코인이 하나 놓여 있다!<br><br><span style="font-weight: bold;">1코인을 획득했다.</span></p>
+<p><span style="font-weight: bold;">[레스토랑]/[1인용 테이블]</span><br><br>조용히 식사를 즐길 수 있는 1인용 테이블.<br>다른 좌석과 조금 떨어져 있어 조용할 것 같다.<br>혼자 시간을 보내고 싶을 때는 이 테이블을 사용하자.</p>
   <button class="nav-button" onclick="goTo('restaurant')">나가기</button>
   </div>
 
@@ -672,7 +671,7 @@
   <button onclick="addgongmo()">공모 용지 넣기</button>
   </div>
     <p id="gongmo-result"></p>
-  <button class="nav-button" onclick="goTo('dispenser')">나가기</button>
+  <button class="nav-button" onclick="goTo('rescounter')">나가기</button>
 </div>
 
   <!-- 카페 --> 
@@ -743,7 +742,7 @@
     <p><span style="font-weight: bold;">[건물 바깥]</span><br><br>가벼운 눈발이 흩날리고 있다. 사람이 적어 한적한 겨울 풍경이다.<br><br>저택을 기준으로 왼편은 유리로 된 <span style="color: #DA0202;">온실</span>, 오른편은 작은 <span style="color: #DA0202;">천문대</span>인 듯하다.<br><span style="color: #DA0202;">저택 뒤편</span>에도 무언가 있는 듯한데…</p>
     <button onclick="goToWithSound('port', 'zzapwalk_seaside.wav')">온실</button>
     <button onclick="goToWithSound('memorial', 'zzapwalk_seaside.wav')">천문대</button>
-    <button onclick="goToWithSound('street', 'zzapwalk_seaside.wav')">건물 뒤편</button><br>
+    <button onclick="goToWithSound('street', 'zzapwalk_seaside.wav')">저택 뒤편</button><br>
     <button class="nav-button" onclick="goTo('starting-point')">건물 입구로 돌아가기</button>
   </div>
 
@@ -1661,11 +1660,12 @@ function checkSecretCode() {
 //★★★★★금고★★★★★
 function checkGumgoCode() {
   const input = document.getElementById('gumgo-code-input').value;
+
   if (input === "7979") {
-    const codebox = document.getElementById('gumgocodebox');
-    if (codebox) {
-      codebox.style.display = 'none';
-      codebox.setAttribute('data-used', 'true');
+    const button = document.getElementById('gumgo-confirm-button');
+    if (button) {
+      button.style.display = 'none';
+      button.setAttribute('data-used', 'true');
     }
     goTo('gumgo');
   } else {
@@ -1784,16 +1784,16 @@ function addgongmo() {
   }
   // 2번 이상 제출 시 제한
   if (currentUser.gongmo.length >= 2) {
-    alert("이미 공모전에 음료를 제출했습니다!");
+    alert("이미 공모전에 메뉴를 제출했습니다!");
     return;
   }
   if (input === "") {
-    alert("음료 이름을 입력해 주세요.");
+    alert("메뉴를 입력해 주세요.");
     return;
   }
   // 제출 처리
   currentUser.gongmo.push(input);
-  document.getElementById('gongmo-result').innerText = "공모전에 음료를 제출했습니다.";
+  document.getElementById('gongmo-result').innerText = "공모전에 메뉴를 제출했습니다.";
   document.getElementById('gongmo').value = "";
 }
 
