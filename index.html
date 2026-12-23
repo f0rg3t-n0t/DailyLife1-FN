@@ -548,143 +548,64 @@
     <button class="nav-button" onclick="goTo('inside')">나가기</button>
  </div>     
   
-    <!-- 레스토랑 --> 
-    <div id="restaurant" class="hidden">
-    <p><span style="font-weight: bold;">[레스토랑]</span><br><br>이곳에 모인 초세계급들의 식사를 책임지는 레스토랑. 식사를 하며 바깥 풍경을 바라볼 수 있도록 유리창이 나 있다.
-    <br>레스토랑 입구에는 <span style="color: #DA0202;">음료 디스펜서</span>가 배치되어 있고, 멋들어진 양탄자를 따라 내부로 들어가면 긴 <span style="color: #DA0202;">테이블</span>이 놓여 있다.<br>벽 한켠에 있는 작은 문은 <span style="color: #DA0202;">조리실</span>로 통하는 모양이다.</p>
-    <button onclick="goTo('dispenser')">음료 디스펜서</button>
-    <button onclick="goTo('table')">테이블</button>
-    <button onclick="goTo('kitchen')">조리실</button><br>
-      <button class="nav-button" onclick="goTo('inside')">나가기</button>
+  <!-- 레스토랑 --> 
+<div id="restaurant" class="hidden">
+<p><span style="font-weight: bold;">[레스토랑]</span><br><br>식사를 할 수 있는 널찍한 공간. 아늑하고 따뜻한 분위기로 꾸며져 있다.<br><span style="color: #DA0202;">카운터</span>에서 주문을 하면 조리 로봇이 요리를 해 주는 시스템인 것 같다.<br><span style="color: #DA0202;">다인 테이블</span>과 <span style="color: #DA0202;">1인용 테이블</span>이 있어 편한 자리를 고를 수 있다.</p>
+    <button onclick="goTo('rescounter')">카운터</button><br>
+    <button id="mtt" onclick="goTodel('multitable', 'mtt')">다인용 테이블에 앉는다</button>
+    <button onclick="goTo('solotable')">1인용 테이블에 앉는다</button><br>
+    <button class="nav-button" onclick="goTo('inside')">나가기</button>
   </div>
 
-  <!-- 레스토랑 : 음료 디스펜서 --> 
-  <div id="dispenser" class="hidden">
-  <p><span style="font-weight: bold;">[레스토랑]/[음료 디스펜서]</span><br><br>
-  커피나 차 등의 음료를 자유롭게 이용 가능한 디스펜서. 기본적인 음료는 물론, 여러 가지 맛의 원두와 티백, 시럽도 비치되어 있어 얼마든지 원하는 음료를 제조 가능할 것 같다.<br>
-  한쪽에는 '랜덤 디스펜서 : 1일 3회 이용 가능' 이라고 적힌 검은 상자가 있는데... 여기서는 뭐가 나오는 걸까?<br>그 옆에는 '랜덤 음료 공모전' 이라고 적힌 투표함이 놓여 있다.</p>
-  <button onclick="goTo('dispenser1')">음료를 뽑는다</button>
-  <button onclick="goTo('dispenser2')">랜덤 음료 공모전</button><br>
+<!-- 레스토랑 다인용 테이블--> 
+<div id="multitable" class="hidden">
+<p><span style="font-weight: bold;">[레스토랑]/[다인용 테이블]</span><br><br>여러 명이 함께 앉을 수 있는 테이블.<br>한솥밥을 먹는다는 말이 괜히 있는 게 아니다.<br>이곳에서 함께 식사하며 친목을 다져 보자!</p>
+    <button onclick="goTo('multitable1')">좋아, 모두와 친구가 되어 보자!</button><br>
+    <button onclick="goTo('multitable2')">굳이 친목을 다질 필요까지는...</button><br>
+  </div>
+
+<!-- 레스토랑 다인용 테이블 - 친구 --> 
+<div id="multitable1" class="hidden">
+<p><span style="font-weight: bold;">[레스토랑]/[다인용 테이블]</span><br><br>여기서 만나게 된 것도 인연이니, 모두와 친하게 지낼 수 있도록 노력하자!<br>...그렇게 다짐하고 나니 기분이 좋아졌다.<br>친구 17명 사귀기 정도쯤이야, 생각보다 간단할지도?</p>
+    <button class="nav-button" onclick="goTo('restaurant')">나가기</button>
+  </div>
+
+<!-- 레스토랑 다인용 테이블 - 친구X --> 
+<div id="multitable1" class="hidden">
+<p><span style="font-weight: bold;">[레스토랑]/[다인용 테이블]</span><br><br>여기 온 목적은 어디까지나 추도식이니, 굳이 친목을 다질 필요까지는 없을 것이다...<br>그렇게 생각하며 다인용 테이블에서 멀어지자, 어딘가에서 공증인의 목소리가 들려왔다.<br><br><em>"이해합니다. 이렇게 개방된 공간에서 많은 사람과 친해지는 것은 부담스러울 수 있죠.<br>그럴 때에는 응접실 금고에 배치된 '친구 신청서'를 사용해 보시는 것은 어떨까요?<br>특별히 알려드리자면, 비밀번호는 7979입니다."</em><br><br>...공증인에게 부탁하지도 않은 조언을 듣고 말았다...</p>
+    <button class="nav-button" onclick="goTo('restaurant')">나가기</button>
+  </div>
+
+<!-- 레스토랑 1인용 테이블--> 
+<div id="solotable" class="hidden">
+<p><span style="font-weight: bold;">[레스토랑]/[1인용 테이블]</span><br><br>조용히 식사를 즐길 수 있는 1인용 테이블.<br>다른 좌석과 조금 떨어져 있어 조용할 것 같다.<br>테이블 위에는... 어라, 코인이 하나 놓여 있다!<br><br><span style="font-weight: bold;">1코인을 획득했다.</span></p>
   <button class="nav-button" onclick="goTo('restaurant')">나가기</button>
   </div>
-  
-  <!-- 레스토랑 : 음료 디스펜서 1 (음료를 뽑는다) -->
-  <div id="dispenser1" class="hidden">
-  <p><span style="font-weight: bold;">[레스토랑]/[음료 디스펜서]</span><br><br>
-  원하는 음료를 가져가거나 랜덤 디스펜서를 이용해 보자. 랜덤 디스펜서는 1일 3회 사용 제한이 있는 것 같지만...</p>
-  <button onclick="selectDrink('coffee')">커피</button>
-  <button onclick="selectDrink('green-tea')">녹차</button>
-  <button onclick="selectDrink('orange-juice')">오렌지 주스</button>
-  <button onclick="selectRandomDrink()">랜덤</button>
-  <p id="drink-result" style="margin-top: 2em; font-weight: bold;"></p>
-  <button class="nav-button" onclick="goTo('dispenser')">나가기</button>
-</div>
 
-    <!-- 레스토랑 : 음료 디스펜서 2 (음료 공모전) -->
-  <div id="dispenser2" class="hidden">
-  <p><span style="font-weight: bold;">[레스토랑]/[음료 디스펜서]</span><br><br>
-  "랜덤 음료 공모전. 당신이 원하는 음료의 이름을 적어서 제출하면 검토 후 랜덤 음료 디스펜서에 출시될지도... 초세계급 여러분의 많은 참여 바랍니다!"<br>라고 쓰여 있다. 한 사람당 2개까지 응모 가능한 모양이다.</p>
-   <input type="text" id="gongmo">
-  <div id="gongmobox" style="display: block; margin-top: 1em;">
-  <button onclick="addgongmo()">확인</button>
+<!-- 레스토랑 카운터--> 
+<div id="rescounter" class="hidden">
+<p><span style="font-weight: bold;">[레스토랑]/[카운터]</span><br><br>카운터 메뉴판에는 다양한 문화권과 취향을 고려한 듯, 폭넓은 종류의 메뉴가 적혀 있다.<br>매일 바뀌는 '오늘의 추천 메뉴'도 확인할 수 있다.<br>오늘의 추천 메뉴는 야채편백찜과 뵈프 부르기뇽.<br>원하는 음식을 <span style="color: #DA0202;">주문</span>해 보자.<br>그리고… '<span style="color: #DA0202;">랜덤 푸드 공모전</span>'이라고 적힌 투표함? 이건 뭘까?</p>
+    <button onclick="goTo('order')">음식을 주문한다</button><br>
+    <button onclick="goTo('rdfdgmz')">랜덤 푸드 공모전</button><br>
+    <button class="nav-button" onclick="goTo('restaurant')">나가기</button>
+  </div>
+
+<!-- 레스토랑 카운터--> 
+<div id="rescounter" class="hidden">
+<p><span style="font-weight: bold;">[레스토랑]/[카운터]</span><br><br>카운터 메뉴판에는 다양한 문화권과 취향을 고려한 듯, 폭넓은 종류의 메뉴가 적혀 있다.<br>매일 바뀌는 '오늘의 추천 메뉴'도 확인할 수 있다.<br>오늘의 추천 메뉴는 야채편백찜과 뵈프 부르기뇽.<br>원하는 음식을 <span style="color: #DA0202;">주문</span>해 보자.<br>그리고… '<span style="color: #DA0202;">랜덤 푸드 공모전</span>'이라고 적힌 투표함? 이건 뭘까?</p>
+    <button onclick="goTo('order')">음식을 주문한다</button><br>
+    <button onclick="goTo('rdfdgmz')">랜덤 푸드 공모전</button><br>
+    <button class="nav-button" onclick="goTo('restaurant')">나가기</button>
+  </div>
+
+<!-- 레스토랑 공모--> 
+<div id="rdfdgmz" class="hidden">
+<p><span style="font-weight: bold;">[레스토랑]/[카운터]</span><br><br>"랜덤 푸드 공모전. <br>당신이 원하는 음식의 이름을 적어서 제출하면 검토 후 랜덤 푸드 디스펜서에 출시될지도...<br>초세계급 여러분의 많은 참여 바랍니다!"<br>라고 쓰인 투표함이다. 한 사람당 최대 2번 공모 용지를 넣어 응모 가능한 모양이다.<br><br>투표용지 양식은 '메뉴 이름:설명'.</p>
+  <button onclick="addgongmo()">공모 용지 넣기</button>
   </div>
     <p id="gongmo-result"></p>
-  <button class="nav-button" onclick="goTo('dispenser')">나가기</button>
+  <button class="nav-button" onclick="goTo('rescounter')">나가기</button>
 </div>
-
-    <!-- 레스토랑 : 테이블 --> 
-  <div id="table" class="hidden">
-  <p><span style="font-weight: bold;">[레스토랑]/[테이블]</span><br><br>
-  1일 3회, 식사 시간마다 각종 음식이 차려지곤 하는 테이블. 다양한 문화와 취향, 영양소까지 고루 고려한 식사가 나온다.<br>
-  지금은 식사 대신 간식이 놓여 있다. 케이크, 화과자, 라스굴라, 터키쉬 딜라이트...<br>걸어다니다 지칠 때 한두 개 집어 가도 좋겠다.</p>
-  <button class="nav-button" onclick="goTo('restaurant')">나가기</button>
-  </div>
-
-      <!-- 레스토랑 : 조리실 --> 
-  <div id="kitchen" class="hidden">
-  <p><span style="font-weight: bold;">[레스토랑]/[조리실]</span><br><br>
-  조리는 물론 설거지나 정리까지 완전 자동화된 신식 주방. 지켜보는 사람이 아무도 없어도 요리가 가능하다.<br>
-  물론 원한다면 자동화 설비에 맡기는 대신 직접 <span style="color: #DA0202;">조리대</span>에서 요리를 할 수도 있다. <span style="color: #DA0202;">냉장고</span>와 <span style="color: #DA0202;">찬장</span>에 요리에 필요한 재료와 물건들이 구비되어 있다.</p>
-  <button onclick="goTo('cooker')">조리대</button>
-  <button onclick="goTo('fridge')">냉장고</button>
-  <button onclick="goTo('drawer')">찬장</button><br>
-  <button class="nav-button" onclick="goTo('restaurant')">나가기</button>
-  </div>
-
-  <!-- 레스토랑 : 조리실 : 찬장 --> 
-  <div id="drawer" class="hidden">
-  <p><span style="font-weight: bold;">[레스토랑]/[조리실]<br>[찬장]</span><br><br>
-  냉장 보관하지 않아도 되는 식재료들이 가득 들어 있다. 소스류, 빵, 보존 식품 등등...<br>
-  여기 있는 음식만으로도 꽤 근사한 식사를 할 수 있을 것 같다.</p>
-  <button id="sikpang" onclick="goTodel('drawer1', 'sikpang')">식빵 한 장 가져가기</button><br>
-  <button class="nav-button" onclick="goTo('kitchen')">나가기</button>
-  </div>
-
-  <!-- 레스토랑 : 조리실 : 찬장 1 --> 
-  <div id="drawer1" class="hidden">
-  <p><span style="font-weight: bold;">[레스토랑]/[조리실]<br>[찬장]</span><br><br>
-  식빵 한 장을 가져갔다. 향긋한 빵 냄새가 기분 좋다.</p>
-  <button class="nav-button" onclick="goTo('kitchen')">나가기</button>
-  </div>
-  
-  <!-- 레스토랑 : 조리실 : 조리대 --> 
-  <div id="cooker" class="hidden">
-  <p><span style="font-weight: bold;">[레스토랑]/[조리실]<br>[조리대]</span><br><br>
-  가스레인지, 오븐, 토스터 등을 갖춘 조리대. 요리를 할 때에는 늘 화재에 조심.<br>
-  지금 제대로 된 요리를 하기에는 시간이 없지만, 식빵이 있다면 간단하게 토스트 정도는 만들 수 있으려나?</p>
-  <button id="toastbtn" onclick="maketoast('toastbtn')">식빵 굽기</button><br>
-  <button class="nav-button" onclick="goTo('kitchen')">나가기</button>
-  </div>
-
-  <!-- 레스토랑 : 조리실 : 조리대 : 토스터 --> 
-  <div id="toaster" class="hidden">
-  <p><span style="font-weight: bold;">[레스토랑]/[조리실]<br>[조리대]</span><br><br>
-  식빵을 토스터에 넣었다!<br>
-  몇 초 정도 굽는 게 좋을까?</p>
-  <button onclick="goTo('overcook')">600초</button>
-  <button onclick="goTo('undercook')">3초</button>
-  <button id="toasttimebtn" onclick="toasttime('toasttimebtn')">운명에 맡긴다</button><br>
-  </div>
-
-  <!-- 레스토랑 : 조리실 : 조리대 : 토스터 600초 --> 
-  <div id="overcook" class="hidden">
-  <p><span style="font-weight: bold;">[레스토랑]/[조리실]<br>[조리대]</span><br><br>
-  ......<br>......<br>
-  토스트는 끔찍하게 타 버렸다. 이런 건 먹을 수 없어...<br>새까매진 식빵이 처량하게 바스러졌다.</p>
-  <button class="nav-button" onclick="goTo('kitchen')">나가기</button>
-  </div>
-
-  <!-- 레스토랑 : 조리실 : 조리대 : 토스터 3초 --> 
-  <div id="undercook" class="hidden">
-  <p><span style="font-weight: bold;">[레스토랑]/[조리실]<br>[조리대]</span><br><br>
-  이거 구운 거 맞아?! 토스트는 딱 3초간 따뜻한 열기를 쐬었을 뿐이다.<br>이래서야 맨 식빵과 다름없겠군... 그래도 먹을 수는 있다.</p>
-  <button class="nav-button" onclick="goTo('kitchen')">나가기</button>
-  </div>
-
-  <!-- 레스토랑 : 조리실 : 조리대 : 토스터 퍼펙트 --> 
-  <div id="perfect" class="hidden">
-  <p><span style="font-weight: bold;">[레스토랑]/[조리실]<br>[조리대]</span><br><br>
-  완벽한 골든 브라운 토스트다! 겉은 바삭하고 안쪽은 부드럽게 결이 살아 있다.<br>운명에 맡겼는데 이 정도라니, 럭키!</p>
-  <button class="nav-button" onclick="goTo('kitchen')">나가기</button>
-  </div>
-  
-  <!-- 레스토랑 : 조리실 : 냉장고 --> 
-  <div id="fridge" class="hidden">
-  <p><span style="font-weight: bold;">[레스토랑]/[조리실]<br>[냉장고]</span><br><br>
-  주방 한켠에 자리잡은 냉장고. 어마어마하게 크다. 보통 냉장고의 2~3배 크기는 되는 것 같다.<br>
-  금속 문이 꽤 무거워 보이는데, 이거... 사람 힘으로 열 수는 있는 건가?</p>
-  <button id="fridgebtn" onclick="openfridge('fridgebtn')">열어 본다</button><br>
-  <button class="nav-button" onclick="goTo('kitchen')">나가기</button>
-  <p id="fridge-result"></p>
-  </div>
-
-  <!-- 레스토랑 : 조리실 : 냉장고 1 --> 
-  <div id="fridge1" class="hidden">
-  <p><span style="font-weight: bold;">[레스토랑]/[조리실]<br>[냉장고]</span><br><br>
-  영차! 온 힘을 다해 당겼더니 겨우 열렸다. 냉장고 안은 식재료로 꽉 채워져 있다.<br>
-  파릇파릇한 야채, 신선한 육류, 유제품과 계란... 기본적인 재료부터 값나가는 고급 식재료까지 무엇이든 구비되어 있다.<br>이 냉장고의 문을 열 수 있을 정도로 강한 사람에게만 주어지는 식재료의 향연이다...</p>
-  <button class="nav-button" onclick="goTo('kitchen')">나가기</button>
-  </div>
 
     <!-- 2층 --> 
     <div id="2ndfloor" class="hidden">
