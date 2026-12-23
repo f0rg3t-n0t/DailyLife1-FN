@@ -468,75 +468,68 @@
 <!-- 응접실:의자 --> 
 <div id="guestroom1" class="hidden">
 <p><span style="font-weight: bold;">[응접실]<br>[의자]</span><br><br>의자에 앉자 창문을 마주보는 모양새가 되었다.<br>응접실이라고는 해도, 마주앉아 상담할 사람이 없는데...<br>그렇게 생각하고 있으면, 허공에서 목소리가 들려온다.<br><br><em>"저택 내부는 잘 둘러보고 계신가요?<br>이 산지는 넓으니, 길을 잃지 않도록 조심하시기 바랍니다."</em></p>
-<button onclick="goTo('notary')">공증인과 대화한다</button>
+<button onclick="goTo('notary')">공증인과 대화한다</button><br>
 <button class="nav-button" onclick="goTo('guestroom')">나가기</button>
 </div>
 
-<!-- 응접실:의자:notary --> 
+  <!-- 응접실:의자:notary --> 
 <div id="notary" class="hidden">
-<p><span style="font-weight: bold;">[응접실]<br>[의자]<br>[공증인]</span><br><br>스피커를 통해 흘러나오는 목소리는 무척 차분하다.<br><em>"제가 도와 드릴 일이 있다면 편히 말씀하십시오. 물론 가벼운 잡담도 환영입니다."</em></p>
+<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br>스피커를 통해 흘러나오는 목소리는 무척 차분하다.<br><em>"제가 도와 드릴 일이 있다면 편히 말씀하십시오. 물론 가벼운 잡담도 환영입니다."</em></p>
 <button id="nota1" onclick="goTodel('notary1', 'nota1')">이 저택에 대해서</button><br>
 <button id="nota2" onclick="goTodel('notary2', 'nota2')">초세계급 기록자 델에 대해서</button><br>
 <button id="nota3" onclick="goTodel('notary3', 'nota3')">공증인에 대해서</button><br>
 <button onclick="goTo('notary4')">뭔가 재미있는 이야기는 없는지 묻는다</button><br>
-<button class="nav-button" onclick="goTo('guestroom1')">나가기</button>
+<button class="nav-button" onclick="goTo('guestroom1')">대화를 끝낸다</button>
 </div>
 
-<!-- 응접실:의자:공증인:이 저택에 대해서 -->
+<!-- 응접실:의자:공증인:이 저택에 대해서 --> 
 <div id="notary1" class="hidden">
-<p><span style="font-weight: bold;">[응접실]<br>[의자]<br>[공증인]</span><br><br><em>"이 저택은 미래기관에서 여러 목적으로 사용해 온 부지로, 이곳에 오면서 보셨을 인근의 산지 전체가 미래기관의 소유입니다. 주변의 방해를 받지 않을 수 있는 공간인 만큼, 생전 델 님께서도 자주 찾으셨습니다."</em></p>
-<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button><br>
-<button class="nav-button" onclick="goTo('guestroom1')">나가기</button>
+<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br><em>"이 저택은 미래기관에서 여러 목적으로 사용해 온 부지로, 이곳에 오면서 보셨을 인근의 산지 전체가 미래기관의 소유입니다. 주변의 방해를 받지 않을 수 있는 공간인 만큼, 생전 델 님께서도 자주 찾으셨습니다."</em></p>
+<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
 </div>
 
-<!-- 응접실:의자:공증인:델에 대해서 -->
+<!-- 응접실:의자:공증인:델에 대해서 --> 
 <div id="notary2" class="hidden">
-<p><span style="font-weight: bold;">[응접실]<br>[의자]<br>[공증인]</span><br><br><em>"성실하고 다정하신 분이셨습니다. 이곳에 방문해 주신 초세계급 여러분 중 몇몇은 그분의 모습을 알고 계시겠지만, 바쁜 업무 중에도 미소를 잃는 일이 없으셨죠."</em></p>
-<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button><br>
-<button class="nav-button" onclick="goTo('guestroom1')">나가기</button>
+<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br><em>"성실하고 다정하신 분이셨습니다. 이곳에 방문해 주신 초세계급 여러분 중 몇몇은 그분의 모습을 알고 계시겠지만, 바쁜 업무 중에도 미소를 잃는 일이 없으셨죠."</em></p>
+<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
 </div>
 
-<!-- 응접실:의자:공증인에 대해서 -->
+<!-- 응접실:의자:공증인:공증인에 대해서 --> 
 <div id="notary3" class="hidden">
-<p><span style="font-weight: bold;">[응접실]<br>[의자]<br>[공증인]</span><br><br><em>"저는 델 님의 유언 및 유증에 관해 안내드릴 공증인 AI입니다. 여러분께서 머무는 동안 편히 지내실 수 있도록 통번역과 안내도 두루 담당하고 있습니다."</em></p>
+<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br><em>"저는 델 님의 유언 및 유증에 관해 안내드릴 공증인 AI입니다. 여러분께서 머무는 동안 편히 지내실 수 있도록 통번역과 안내도 두루 담당하고 있습니다."</em></p>
 <button onclick="goTo('notary3-1')">공증인은 어떤 것을 좋아하는지 묻는다</button><br>
 <button onclick="goTo('notary3-2')">공증인의 목소리를 칭찬한다</button><br>
 <button onclick="goTo('notary3-3')">여기저기서 갑자기 말 걸지 말라고 핀잔을 준다</button><br>
-<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button><br>
-<button class="nav-button" onclick="goTo('guestroom1')">나가기</button>
+<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
 </div>
 
-<!-- 응접실:의자:공증인:호불호 -->
+<!-- 응접실:의자:공증인:호불호 --> 
 <div id="notary3-1" class="hidden">
-<p><span style="font-weight: bold;">[응접실]<br>[의자]<br>[공증인]</span><br><br><em>"저는 AI 에이전트에 불과하므로 특별한 호불호가 없습니다. 하지만 칭찬은 AI도 춤추게 한다는 말이 있지요. …하하, 농담입니다."</em></p>
-<button class="nav-button" onclick="goTo('notary3')">다른 이야기를 묻는다</button><br>
-<button class="nav-button" onclick="goTo('guestroom1')">나가기</button>
+<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br><em>"저는 AI 에이전트에 불과하므로 특별한 호불호가 없습니다. 하지만 칭찬은 AI도 춤추게 한다는 말이 있지요. …하하, 농담입니다."</em></p>
+<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
 </div>
 
-<!-- 응접실:의자:공증인:칭찬 -->
+<!-- 응접실:의자:공증인:칭찬 --> 
 <div id="notary3-2" class="hidden">
-<p><span style="font-weight: bold;">[응접실]<br>[의자]<br>[공증인]</span><br><br>기뻐하는 듯한 공증인의 목소리가 들린다.<br><br><em>"영광입니다. 제 목소리를 프로그래밍해 주신 분께서 훌륭한 취향을 가지고 계셨던 모양이지요. 물론 칭찬해 주셔도 제가 드릴 수 있는 것은 없습니다만…"</em><br><br>문득 테이블을 내려다보니 코인 하나가 빛나고 있다. 어라, 언제부터 있었던 거지?<br><br><span style="font-weight: bold;">1코인을 획득했다.</span></p>
-<button class="nav-button" onclick="goTo('notary3')">다른 이야기를 묻는다</button><br>
-<button class="nav-button" onclick="goTo('guestroom1')">나가기</button>
+<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br>기뻐하는 듯한 공증인의 목소리가 들린다.<br><br><em>"영광입니다. 제 목소리를 프로그래밍해 주신 분께서 훌륭한 취향을 가지고 계셨던 모양이지요. 물론 칭찬해 주셔도 제가 드릴 수 있는 것은 없습니다만…"</em><br><br>문득 테이블을 내려다보니 코인 하나가 빛나고 있다. 어라, 언제부터 있었던 거지?<br><br><span style="font-weight: bold;">1코인을 획득했다.</span></p>
+<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
 </div>
 
-<!-- 응접실:의자:공증인:핀잔 -->
+<!-- 응접실:의자:공증인:핀잔 --> 
 <div id="notary3-3" class="hidden">
-<p><span style="font-weight: bold;">[응접실]<br>[의자]<br>[공증인]</span><br><br><em>"불편을 드렸다면 죄송합니다. 확실히, 여러분의 편의를 보장하기 위해 곳곳에 제 목소리를 송출하는 스피커가 설치되어 있습니다만…"</em><br><br>공증인은 풀이 죽은 눈치다.<br><br><em>"이 저택에 많은 분들이 방문하시는 것은 오랜만인지라, 저도 모르게 말을 걸고 말았나 봅니다."</em></p>
-<button class="nav-button" onclick="goTo('notary3')">다른 이야기를 묻는다</button><br>
-<button class="nav-button" onclick="goTo('guestroom1')">나가기</button>
+<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br><em>"불편을 드렸다면 죄송합니다. 확실히, 여러분의 편의를 보장하기 위해 곳곳에 제 목소리를 송출하는 스피커가 설치되어 있습니다만…"</em><br><br>공증인은 풀이 죽은 눈치다.<br><br><em>"이 저택에 많은 분들이 방문하시는 것은 오랜만인지라, 저도 모르게 말을 걸고 말았나 봅니다."</em></p>
+<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
 </div>
 
-<!-- 응접실:의자:공증인:퀴즈 -->
+<!-- 응접실:의자:공증인:퀴즈 --> 
 <div id="notary4" class="hidden">
-<p><span style="font-weight: bold;">[응접실]<br>[의자]<br>[공증인]</span><br><br><em>"재미있는 이야기 말씀이십니까? 그렇다면 퀴즈를 하나 내 드리겠습니다."</em><br><br>공증인의 목소리가 이어진다.<br><br><em>"2026년 미래기관 디저트 공모전 1위를 수상한 메뉴는 무엇일까요?"</em></p>
+<p><span style="font-weight: bold;">[응접실]/[의자]<br>[공증인]</span><br><br><em>"재미있는 이야기 말씀이십니까? 그렇다면 퀴즈를 하나 내 드리겠습니다."</em><br><br>공증인의 목소리가 이어진다.<br><br><em>"2026년 미래기관 디저트 공모전 1위를 수상한 메뉴는 무엇일까요?"</em></p>
 <input type="text" id="secret-code-input">
 <div id="codebox">
 <button onclick="checkSecretCode()">확인</button>
 </div>
 <p id="secret-code-result"></p>
-<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button><br>
-<button class="nav-button" onclick="goTo('guestroom1')">나가기</button>
+<button class="nav-button" onclick="goTo('notary')">다른 이야기를 묻는다</button>
 </div>
 
   
@@ -548,16 +541,16 @@
 <button class="nav-button" onclick="goTo('guestroom')">나가기</button>
 </div>
 
-     <!-- 응접실 금고 --> 
-    <div id="gumgolocked" class="hidden">
-    <p><span style="font-weight: bold;">[응접실]/[테이블]<br>[금고]</span><br><br>비밀번호가 걸려 있는데... 풀 수는 없는 걸까?</p>
-    <input type="text" id="secret-gumgo-input">
-    <div id="codebox">
-    <button onclick="checkSecretGumgo()">확인</button>
-  </div>
-    <p id="secret-gumgo-result"></p>
-    <button class="nav-button" onclick="goTo('guestroom2')">나가기</button>
- </div>
+<!-- 응접실 금고 -->
+<div id="gumgolocked" class="hidden">
+<p><span style="font-weight: bold;">[응접실]/[테이블]<br>[금고]</span><br><br>비밀번호가 걸려 있는데... 풀 수는 없는 걸까?</p>
+<input type="text" id="gumgo-code-input">
+<div id="gumgocodebox">
+<button onclick="checkGumgoCode()">확인</button>
+</div>
+<p id="gumgo-code-result"></p>
+<button class="nav-button" onclick="goTo('guestroom2')">나가기</button>
+</div>
 
 <!-- 응접실 금고 --> 
 <div id="gumgo" class="hidden">
@@ -1663,11 +1656,11 @@ function checkSecretCode() {
 //★★★★★금고★★★★★
 function checkGumgoCode() {
   const input = document.getElementById('gumgo-code-input').value;
-  if (input === "7979") { // 원하는 정답
-    const codebox = document.getElementById('codebox');
+  if (input === "7979") {
+    const codebox = document.getElementById('gumgocodebox');
     if (codebox) {
       codebox.style.display = 'none';
-      codebox.setAttribute('data-used', 'true');  // ✅ 한 번 사용했음을 표시
+      codebox.setAttribute('data-used', 'true');
     }
     goTo('gumgo');
   } else {
