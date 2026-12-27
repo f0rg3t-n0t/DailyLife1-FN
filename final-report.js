@@ -317,7 +317,7 @@ function loadFinalReport() {
     findings.push('공증인을 풀죽게 만들었다 …');
   }
 
-  if (currentUser.notary5 === true) {
+  if (currentUser.notaquiz === true) {
     findings.push('공증인이 낸 퀴즈를 맞혔다 …');
   }
 
@@ -326,7 +326,7 @@ function loadFinalReport() {
   }
 
   if (currentUser.americano === true) {
-    findings.push('‘5샷 아메리카노’ 을 획득했다. 선물할 시 상대의 호감도에 +2 또는 -2 (랜덤) …');
+    findings.push('‘5샷 아메리카노’ 를 획득했다. 선물할 시 상대의 호감도에 +2 또는 -2 (랜덤) …');
   }
 
   if (currentUser.post) {
