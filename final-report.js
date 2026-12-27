@@ -351,12 +351,6 @@ function loadFinalReport() {
 
   details.appendChild(findingsContainer);
 
-  const footer = document.createElement('p');
-  footer.className = 'report-footer';
-  footer.textContent =
-    '본 페이지를 스크린샷하여 총괄계 DM으로 제출하면 조사 완료 처리됩니다.';
-  details.appendChild(footer);
-
   content.appendChild(details);
   div.append(header, topDivider, content);
   document.body.appendChild(div);
@@ -435,6 +429,12 @@ function loadFinalReport() {
       await typeFinding(findingElements[i], findings[i]);
       await wait(250);
     }
+  const footer = document.createElement('p');
+  footer.className = 'report-footer';
+  footer.textContent =
+    '본 페이지를 스크린샷하여 총괄계 DM으로 제출하면 조사 완료 처리됩니다.';
+  details.appendChild(footer);
+
   }
 
   showReport();
