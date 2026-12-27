@@ -65,10 +65,11 @@
   background-color: #8f1818;
 }
 
-#barcode-icon {
+#character-icon {
   width: 60px;
-  height: 40px;
+  height: 58px;
   margin-right: 10px;
+  object-fit: contain;
 }
 
 #user-text > div {
@@ -189,7 +190,7 @@
 <body>
   <!-- 유저 디스플레이 -->
 <div id="user-display">
-  <img src="zzapbarcode.png" alt="barcode" id="barcode-icon">
+  <img src="" alt="캐릭터 명찰" id="character-icon">
   <div id="user-text">
     <p id="user-class-line">User ID : UNKNOWN</p>
     <p id="coin-line">Coin : ???</p>
@@ -384,8 +385,8 @@
   <!-- 스타팅 포인트 -->  
   <div id="starting-point" class="hidden">
     <p><span style="font-weight: bold;">[건물 입구]</span><br><br>거대한 저택의 현관 앞.<br>현관과 벽, 창문과 지붕에 이르기까지 모든 부분이 섬세하게 꾸며진 오래된 건물의 모습이 눈에 들어온다.<br>붉은색 지붕 위로 흰 눈이 쌓여 있다.<br>벽돌 사이로 겹겹이 쌓인 시간의 무게가 느껴지는 것 같은 장소…<br>이 현관을 기점 삼아 건물 안으로 들어가거나, 다른 시설물을 둘러보고 돌아올 수 있을 것 같다.</p>    
-    <button onclick="goToWithSound('inside','zzapwalk_inside.wav')">건물 안으로 들어간다</button><br>
-    <button onclick="goToWithSound('outside','zzapwalk_outside.wav')">건물 밖으로 나간다</button>
+    <button onclick="goToWithSound('inside','zzapwalk_inside.mp3')">건물 안으로 들어간다</button><br>
+    <button onclick="goToWithSound('outside','zzapwalk_outside.mp3')">건물 밖으로 나간다</button>
   </div>
 
   <!-- 내부 1층 --> 
@@ -740,9 +741,9 @@
     <!-- 바깥 1층 --> 
     <div id="outside" class="hidden">
     <p><span style="font-weight: bold;">[건물 바깥]</span><br><br>가벼운 눈발이 흩날리고 있다. 사람이 적어 한적한 겨울 풍경이다.<br><br>저택을 기준으로 왼편은 유리로 된 <span style="color: #DA0202;">온실</span>, 오른편은 작은 <span style="color: #DA0202;">천문대</span>인 듯하다.<br><span style="color: #DA0202;">저택 뒤편</span>에도 무언가 있는 듯한데…</p>
-    <button onclick="goToWithSound('greenhouse', 'zzapwalk_outside.wav')">온실</button>
-    <button onclick="goToWithSound('astro', 'zzapwalk_outside.wav')">천문대</button>
-    <button onclick="goToWithSound('back', 'zzapwalk_outside.wav')">저택 뒤편</button><br>
+    <button onclick="goToWithSound('greenhouse', 'zzapwalk_inside.mp3')">온실</button>
+    <button onclick="goToWithSound('astro', 'zzapwalk_inside.mp3')">천문대</button>
+    <button onclick="goToWithSound('back', 'zzapwalk_outside.mp3')">저택 뒤편</button><br>
     <button class="nav-button" onclick="goTo('starting-point')">건물 입구로 돌아가기</button>
   </div>
 
@@ -1199,6 +1200,7 @@
 };
 
     let currentUser = null;
+    let currentUserKey = null;
     let pageHistory = [];
     const outputIds = ['gym-result', 'library-result'];
     
@@ -1209,6 +1211,7 @@
       const id = document.getElementById('id-input').value;
       if (Object.prototype.hasOwnProperty.call(userData, id)) {
         loginInProgress = true;
+        currentUserKey = id;
         currentUser = userData[id];
         showWelcomeMessage(currentUser.class);
       } else {
@@ -1254,11 +1257,19 @@
     }
 //★★★★★유저 인포메이션 창★★★★★
     function showUserInfo() {
-      const userBox = document.getElementById('user-display');
-      document.getElementById('user-class-line').innerHTML = `User ID: ${currentUser.id}`;
-      document.getElementById('coin-line').innerText = `Coin: ${currentUser.coin || 0}`;
-      userBox.classList.remove('hidden');
-    }
+  const userBox = document.getElementById('user-display');
+  const characterIcon = document.getElementById('character-icon');
+
+  characterIcon.src = `${currentUserKey}.png`;
+  characterIcon.alt = `${currentUser.class} 명찰`;
+
+  document.getElementById('user-class-line').innerHTML =
+    `User ID: ${currentUser.id}`;
+  document.getElementById('coin-line').innerText =
+    `Coin: ${currentUser.coin || 0}`;
+
+  userBox.classList.remove('hidden');
+}
     function updateCoinDisplay() {
       document.getElementById('coin-line').innerText = `Coin: ${currentUser.coin || 0}`;
     }
