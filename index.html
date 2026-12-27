@@ -62,7 +62,7 @@
 }
 
 #persistent-nav button:hover {
-  background-color: #DA0202;
+  background-color: #8f1818;
 }
 
 #barcode-icon {
@@ -383,14 +383,14 @@
   
   <!-- 스타팅 포인트 -->  
   <div id="starting-point" class="hidden">
-    <p><span style="font-weight: bold;">[건물 입구]</span><br><br>거대한 저택의 현관 앞.<br>현관과 벽, 창문과 지붕에 이르기까지 모든 부분이 섬세하게 꾸며진 오래된 건물의 모습이 눈에 들어온다.<br>희게 쌓인 눈 사이로 지붕에 칠해진 붉은색이 조금씩 엿보인다.<br>벽돌 사이로 겹겹이 쌓인 시간의 무게가 느껴지는 것 같은 장소…<br>이 현관을 기점 삼아 건물 안으로 들어가거나, 다른 시설물을 둘러보고 돌아올 수 있을 것 같다.</p>    
+    <p><span style="font-weight: bold;">[건물 입구]</span><br><br>거대한 저택의 현관 앞.<br>현관과 벽, 창문과 지붕에 이르기까지 모든 부분이 섬세하게 꾸며진 오래된 건물의 모습이 눈에 들어온다.<br>붉은색 지붕 위로 흰 눈이 쌓여 있다.<br>벽돌 사이로 겹겹이 쌓인 시간의 무게가 느껴지는 것 같은 장소…<br>이 현관을 기점 삼아 건물 안으로 들어가거나, 다른 시설물을 둘러보고 돌아올 수 있을 것 같다.</p>    
     <button onclick="goToWithSound('inside','zzapwalk_inside.wav')">건물 안으로 들어간다</button><br>
     <button onclick="goToWithSound('outside','zzapwalk_outside.wav')">건물 밖으로 나간다</button>
   </div>
 
   <!-- 내부 1층 --> 
   <div id="inside" class="hidden">
-    <p><span style="font-weight: bold;">[건물 1층]</span><br><br>원목으로 된 바닥이 아늑한 느낌을 주는 건물 1층.<br>정면에는 상당히 넓은 <span style="color: #DA0202;">로비</span>가 보이고, 로비 뒤편에는 뒤편에는 구식 <span style="color: #DA0202;">엘리베이터</span>가 배치되어 있다.<br>복도를 빙 두르듯 <span style="color: #DA0202;">내빈용 객실</span>이 마련된 것도 보인다.<br>로비를 지나쳐 안쪽으로 들어가면 <span style="color: #DA0202;">레스토랑</span>과 <span style="color: #DA0202;">카페</span>, 그리고 <span style="color: #DA0202;">응접실</span>로 이어지는 듯하다.</p>
+    <p><span style="font-weight: bold;">[건물 1층]</span><br><br>원목으로 된 바닥이 아늑한 느낌을 주는 건물 1층.<br>정면에는 상당히 넓은 <span style="color: #DA0202;">로비</span>가 보이고, 로비 뒤편에는 구식 <span style="color: #DA0202;">엘리베이터</span>가 배치되어 있다.<br>복도를 빙 두르듯 <span style="color: #DA0202;">내빈용 객실</span>이 마련된 것도 보인다.<br>로비를 지나쳐 안쪽으로 들어가면 <span style="color: #DA0202;">레스토랑</span>과 <span style="color: #DA0202;">카페</span>, 그리고 <span style="color: #DA0202;">응접실</span>로 이어지는 듯하다.</p>
     <button onclick="goTo('lobby')">로비</button>
     <button onclick="goTo('elevator')">엘리베이터</button>
     <button onclick="goTo('guest-suite')">내빈용 객실</button><br>
@@ -748,7 +748,7 @@
 
   <!-- 온실 --> 
 <div id="greenhouse" class="hidden">
-<p><span style="font-weight: bold;">[온실]</span><br><br>유리로 사방을 감싼 온실. 안으로 들어가자 따뜻한 공기가 온몸을 감싼다.<br>날씨는 추운 겨울이지만, 온실 안에는 각양각색의 꽃과 나무들이 조화를 이루며 자라나 있다.<br>가져가도 되는 <span style="color: #DA0202;">꽃</span> 몇 송이가 온실 한켠의 테이블 위에 놓여 있다.<br>안쪽에는 <span style="color: #DA0202;">창고</span>가 하나 보인다.</p>
+<p><span style="font-weight: bold;">[온실]</span><br><br>유리로 사방을 감싼 온실. 안으로 들어가자 따뜻한 공기가 온몸을 감싼다.<br>날씨는 추운 겨울이지만, 온실 안에는 각양각색의 꽃과 나무들이 조화를 이루며 자라나 있다.<br><span style="color: #DA0202;">꽃</span>이 온실 한켠의 테이블 위를 가득 메우고 있다. 가져가도 될 것 같다.<br>안쪽에는 <span style="color: #DA0202;">창고</span>가 하나 보인다.</p>
 <button id="greenhouse-pick" onclick="goTodel('greenhouse-flower', 'greenhouse-pick')">꽃을 가져간다</button>
 <button onclick="goTo('greenhouse-storage')">창고를 살펴본다</button><br>
 <button class="nav-button" onclick="goTo('outside')">나가기</button>
@@ -1022,7 +1022,7 @@
   },
   mits6143: {
     class: "해결사 미츠키",
-    id: "Mitsuki",
+    id: "Findwho",
     STR: 5,
     INT: 5,
     OBS: 5,
@@ -1088,7 +1088,7 @@
   },
   yijo2457: {
     class: "변호사 하이준",
-    id: "HYJ",
+    id: "Hellojoon",
     STR: 3,
     INT: 5,
     OBS: 5,
