@@ -193,11 +193,13 @@ function loadFinalReport() {
     }
 
     .report-footer {
-      margin: 22px 0 0;
-      color: #888;
-      font-size: 11px;
-      text-align: right;
-    }
+  margin: 22px 0 0;
+  color: #888;
+  font-size: 11px;
+  text-align: right;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
 
     @keyframes loginFloat {
       from {
@@ -429,11 +431,15 @@ function loadFinalReport() {
       await typeFinding(findingElements[i], findings[i]);
       await wait(250);
     }
-  const footer = document.createElement('p');
-  footer.className = 'report-footer';
-  footer.textContent =
-    '본 페이지를 스크린샷하여 총괄계 DM으로 제출하면 조사 완료 처리됩니다.';
-  details.appendChild(footer);
+const footer = document.createElement('p');
+footer.className = 'report-footer';
+footer.textContent =
+  '본 페이지를 스크린샷하여 총괄계 DM으로 제출하면 조사 완료 처리됩니다.';
+details.appendChild(footer);
+
+requestAnimationFrame(() => {
+  footer.style.opacity = '1';
+});
 
   }
 
